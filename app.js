@@ -457,3 +457,210 @@ function openEditableLightbox(index) {
   document.getElementById('lightbox').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
+
+// ─── RENDER KELAS XII & INTERAKSI UMUM ───────────────────────
+function renderSiswa(filter = '') {
+  const grid = document.getElementById('siswaGrid');
+  if (!grid) return;
+  const query = filter.toLowerCase();
+  const filtered = dataSiswa.filter(student => {
+    const matchesQuery = student.nama.toLowerCase().includes(query) || (student.kataKata || '').toLowerCase().includes(query);
+    const matchesGender = currentGender === 'semua' || student.gender === currentGender;
+    return matchesQuery && matchesGender;
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="class-empty-state"><i class="fa fa-search"></i><p>Tidak ada siswa yang ditemukan.</p></div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map((student, index) => {
+    const initials = getInitials(student.nama);
+    const photo = student.foto
+      ? `<div class="siswa-foto-wrap"><img src="${escapeHTML(student.foto)}" alt="Foto ${escapeHTML(student.nama)}" class="siswa-foto" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" /><div class="siswa-avatar avatar-${student.gender}" style="display:flex">${initials}</div></div>`
+      : `<div class="siswa-avatar avatar-${student.gender}">${initials}</div>`;
+    return `<article class="siswa-card" style="animation-delay:${index * 0.04}s">${photo}<div class="siswa-no">No. ${student.no}</div><div class="siswa-name">${escapeHTML(student.nama)}</div><div class="siswa-quote">${student.kataKata ? `“${escapeHTML(student.kataKata)}”` : ''}</div><span class="siswa-gender-tag gender-${student.gender}">${student.gender === 'L' ? '♂ Laki-laki' : '♀ Perempuan'}</span></article>`;
+  }).join('');
+}
+
+function filterSiswa() {
+  renderSiswa(document.getElementById('searchInput')?.value || '');
+}
+
+function filterGender(gender, button) {
+  currentGender = gender;
+  document.querySelectorAll('#siswaGenderFilter .filter-btn').forEach(item => item.classList.remove('active'));
+  button.classList.add('active');
+  filterSiswa();
+}
+
+function renderGuru(filter = '') {
+  const grid = document.getElementById('guruGrid');
+  if (!grid) return;
+  const query = filter.toLowerCase();
+  const filtered = dataGuru.filter(teacher => {
+    const matchesQuery = teacher.nama.toLowerCase().includes(query) || (teacher.mapel || '').toLowerCase().includes(query);
+    const matchesGender = currentGuruGender === 'semua' || teacher.gender === currentGuruGender;
+    return matchesQuery && matchesGender;
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="class-empty-state"><i class="fa fa-search"></i><p>Tidak ada guru yang ditemukan.</p></div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map((teacher, index) => {
+    const initials = getInitials(teacher.nama);
+    const photo = teacher.foto
+      ? `<div class="guru-foto-wrap"><img src="${escapeHTML(teacher.foto)}" alt="Foto ${escapeHTML(teacher.nama)}" class="guru-foto" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" /><div class="guru-avatar avatar-${teacher.gender}" style="display:flex">${initials}</div></div>`
+      : `<div class="guru-avatar avatar-${teacher.gender}">${initials}</div>`;
+    return `<article class="guru-card" style="animation-delay:${index * 0.04}s">${photo}<div class="guru-no">No. ${escapeHTML(teacher.no)}</div><div class="guru-name">${escapeHTML(teacher.nama)}</div><div class="guru-mapel"><i class="fa fa-book-open"></i> ${escapeHTML(teacher.mapel)}</div><span class="guru-gender-tag gender-${teacher.gender}">${gender === 'L' ? '♂ Laki-laki' : '♀ Perempuan'}</span></article>`;
+  }).join('');
+}
+
+function filterGuru() {
+  renderGuru(document.getElementById('searchGuruInput')?.value || '');
+}
+
+function filterGuruGender(gender, button) {
+  currentGuruGender = gender;
+  document.querySelectorAll('#guruGenderFilter .filter-btn').forEach(item => item.classList.remove('active'));
+  button.classList.add('active');
+  filterGuru();
+}
+
+function renderJadwal(hari) {
+  const container = document.getElementById('jadwalContainer');
+  if (!container) return;
+  const items = dataJadwal[hari] || [];
+  container.innerHTML = items.length ? items.map(item => {
+    if (item.istirahat) return `<div class="jadwal-item jadwal-istirahat">☕ ${escapeHTML(item.mapel)} &nbsp;|&nbsp; ${escapeHTML(item.waktu)}</div>`;
+    const color = warna[item.mapel] || '#94a3b8';
+    return `<div class="jadwal-item"><div class="jadwal-time">🕐 ${escapeHTML(item.waktu)}</div><div class="jadwal-color" style="background:${color}"></div><div class="jadwal-info"><div class="jadwal-mapel">${escapeHTML(item.mapel)}</div><div class="jadwal-guru"><i class="fa fa-user" style="font-size:0.7rem"></i> ${escapeHTML(item.guru || '')}</div></div></div>`;
+  }).join('') : '<div class="class-empty-state"><i class="fa fa-calendar-days"></i><p>Jadwal belum ditambahkan.</p></div>';
+}
+
+function showDay(hari, button) {
+  document.querySelectorAll('#jadwal .day-btn').forEach(item => item.classList.remove('active'));
+  button.classList.add('active');
+  renderJadwal(hari);
+}
+
+function toggleDetail(button) {
+  const card = button.closest('.pengumuman-card');
+  const detail = card?.querySelector('.peng-detail');
+  if (!detail) return;
+  const hidden = detail.classList.toggle('hidden');
+  button.textContent = hidden ? 'Selengkapnya' : 'Tutup';
+}
+
+function renderGaleri() {
+  const grid = document.getElementById('galeriGrid');
+  if (!grid) return;
+  currentLightboxList = dataGaleri;
+  grid.innerHTML = dataGaleri.map((item, index) => `
+    <div class="galeri-item" onclick="openLightboxByIndex(${index})" style="animation-delay:${index * 0.03}s">
+      <div class="galeri-thumb-wrap"><img src="${escapeHTML(item.foto)}" alt="${escapeHTML(item.title)}" class="galeri-img" loading="lazy" /><div class="galeri-hover-info"><span class="galeri-view-pill"><i class="fa fa-expand"></i> Buka Foto</span></div></div>
+      <div class="galeri-info"><div class="galeri-title">${escapeHTML(item.title)}</div></div>
+    </div>`).join('');
+}
+
+function openLightboxByIndex(index) {
+  if (!currentLightboxList.length) currentLightboxList = dataGaleri;
+  currentLightboxIndex = (index + currentLightboxList.length) % currentLightboxList.length;
+  updateLightbox();
+  document.getElementById('lightbox')?.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function updateLightbox() {
+  const item = currentLightboxList[currentLightboxIndex];
+  if (!item) return;
+  const image = document.getElementById('lightboxImg');
+  const caption = document.getElementById('lightboxCaption');
+  const counter = document.getElementById('lightboxCounter');
+  if (image) image.innerHTML = `<img src="${escapeHTML(item.foto)}" alt="${escapeHTML(item.title)}" class="lightbox-img" />`;
+  if (caption) caption.innerHTML = `<span class="lb-title">${escapeHTML(item.title)}</span>`;
+  if (counter) counter.textContent = `${currentLightboxIndex + 1} / ${currentLightboxList.length}`;
+}
+
+function navLightbox(step) {
+  if (!currentLightboxList.length) return;
+  currentLightboxIndex = (currentLightboxIndex + step + currentLightboxList.length) % currentLightboxList.length;
+  updateLightbox();
+}
+
+function closeLightbox(event) {
+  if (event?.target?.closest('.lightbox-content')) return;
+  document.getElementById('lightbox')?.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function toggleMenu() {
+  document.getElementById('navLinks')?.classList.toggle('open');
+}
+
+function getInitials(nama) {
+  const cleaned = String(nama).replace(/^(Bpk\.?|Ibu\.?|Pak\.?)\s+/i, '').trim();
+  const parts = cleaned.split(/\s+/).filter(Boolean);
+  if (!parts.length) return cleaned.slice(0, 2).toUpperCase();
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[1][0]).toUpperCase();
+}
+
+function animateCounter(id, start, end, duration) {
+  const element = document.getElementById(id);
+  if (!element) return;
+  element.textContent = end;
+}
+
+// ─── INISIALISASI ────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  const introScreen = document.getElementById('introScreen');
+  const introSkip = document.getElementById('introSkip');
+
+  if (introScreen) {
+    const pageElements = Array.from(document.body.children).filter(element => element !== introScreen);
+    document.body.classList.add('intro-open');
+    pageElements.forEach(element => { element.inert = true; });
+
+    const finishIntro = () => {
+      if (introScreen.classList.contains('is-leaving')) return;
+      introScreen.classList.add('is-leaving');
+      introScreen.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('intro-open');
+      pageElements.forEach(element => { element.inert = false; });
+    };
+
+    introSkip?.addEventListener('click', finishIntro);
+    introSkip?.addEventListener('touchend', finishIntro, { passive: true });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') finishIntro(); });
+    window.setTimeout(finishIntro, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 550 : 4400);
+  }
+
+  document.getElementById('classSwitcher')?.addEventListener('change', event => selectClass(event.target.value));
+
+  document.querySelectorAll('.nav-links a').forEach((link, index) => {
+    if (index === 0) link.classList.add('active');
+  });
+
+  renderSiswa();
+  renderGuru();
+  renderGaleri();
+  animateCounter('countSiswa', 0, dataSiswa.length, 1200);
+  animateCounter('countGuru', 0, dataGuru.length, 1200);
+});
+
+window.addEventListener('scroll', () => {
+  const navbar = document.getElementById('navbar');
+  if (!navbar) return;
+  navbar.style.boxShadow = window.scrollY > 20 ? '0 4px 30px rgba(0,0,0,0.15)' : '';
+});
+
+document.addEventListener('keydown', event => {
+  const lightbox = document.getElementById('lightbox');
+  if (!lightbox?.classList.contains('open')) return;
+  if (event.key === 'Escape') closeLightbox();
+  if (event.key === 'ArrowLeft') navLightbox(-1);
+  if (event.key === 'ArrowRight') navLightbox(1);
+});
