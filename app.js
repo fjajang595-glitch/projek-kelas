@@ -405,7 +405,7 @@ function renderEditableTeacherCards(teachers) {
     const photo = teacher.foto
       ? `<div class="guru-foto-wrap"><img src="${escapeHTML(teacher.foto)}" alt="Foto ${escapeHTML(teacher.nama)}" class="guru-foto" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><div class="guru-avatar avatar-${gender}" style="display:flex">${initials}</div></div>`
       : `<div class="guru-avatar avatar-${gender}">${initials}</div>`;
-    return `<article class="guru-card" style="animation-delay:${index * 0.04}s">${photo}<div class="guru-no">No. ${escapeHTML(teacher.no)}</div><div class="guru-name">${escapeHTML(teacher.nama)}</div><div class="guru-mapel"><i class="fa fa-book-open"></i> ${escapeHTML(teacher.mapel)}</div><span class="guru-gender-tag gender-${gender}">${gender === 'L' ? '♂ Laki-laki' : '♀ Perempuan'}</span></article>`;
+    return `<article class="guru-card" style="animation-delay:${index * 0.04}s">${photo}<div class="guru-no">No. ${teacher.no}</div><div class="guru-name">${escapeHTML(teacher.nama)}</div><div class="guru-mapel"><i class="fa fa-book-open"></i> ${escapeHTML(teacher.mapel)}</div><span class="guru-gender-tag gender-${teacher.gender}">${teacher.gender === 'L' ? '♂ Laki-laki' : '♀ Perempuan'}</span></article>`;
   }).join('');
 }
 
@@ -542,7 +542,7 @@ function renderGuru(filter = '') {
     const photo = teacher.foto
       ? `<div class="guru-foto-wrap"><img src="${escapeHTML(teacher.foto)}" alt="Foto ${escapeHTML(teacher.nama)}" class="guru-foto" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" /><div class="guru-avatar avatar-${teacher.gender}" style="display:flex">${initials}</div></div>`
       : `<div class="guru-avatar avatar-${teacher.gender}">${initials}</div>`;
-    return `<article class="guru-card" style="animation-delay:${index * 0.04}s">${photo}<div class="guru-no">No. ${escapeHTML(teacher.no)}</div><div class="guru-name">${escapeHTML(teacher.nama)}</div><div class="guru-mapel"><i class="fa fa-book-open"></i> ${escapeHTML(teacher.mapel)}</div><span class="guru-gender-tag gender-${teacher.gender}">${gender === 'L' ? '♂ Laki-laki' : '♀ Perempuan'}</span></article>`;
+    return `<article class="guru-card" style="animation-delay:${index * 0.04}s">${photo}<div class="guru-no">No. ${teacher.no}</div><div class="guru-name">${escapeHTML(teacher.nama)}</div><div class="guru-mapel"><i class="fa fa-book-open"></i> ${escapeHTML(teacher.mapel)}</div><span class="guru-gender-tag gender-${teacher.gender}">${teacher.gender === 'L' ? '♂ Laki-laki' : '♀ Perempuan'}</span></article>`;
   }).join('');
 }
 
