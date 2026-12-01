@@ -193,6 +193,12 @@ let currentLightboxList = [];
 let activeSiswaCount = { total: dataSiswa.length };
 
 // ─── NAVIGASI ────────────────────────────────────────────────
+function scrollPageToTop() {
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+  window.scrollTo(0, 0);
+}
+
 function showSection(id) {
   const normalizedId = (id || '').toLowerCase();
   const sectionScope = activeGrade === 12 ? document.getElementById('xiiContent') : document.getElementById('editableClassContent');
@@ -200,20 +206,14 @@ function showSection(id) {
   const target = sectionScope?.querySelector(`#${normalizedId}`);
   if (target) target.classList.add('active');
 
-  // Update nav link active state
   document.querySelectorAll('.nav-links a').forEach(a => {
     const href = a.getAttribute('href') || '';
     a.classList.toggle('active', href.toLowerCase() === '#' + normalizedId);
   });
 
-  // Close mobile menu
-  const navLinks = document.getElementById('navLinks');
-  if (navLinks) navLinks.classList.remove('open');
+  document.getElementById('navLinks')?.classList.remove('open');
+  scrollPageToTop();
 
-  // Scroll to top
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-
-  // Re-render if needed
   if (activeGrade === 12) {
     if (normalizedId === 'siswa')   renderSiswa();
     if (normalizedId === 'guru')    renderGuru();
@@ -244,14 +244,19 @@ function selectClass(grade) {
 
   if (selectedGrade === 12) showSection('beranda');
   else renderEditableClass(selectedGrade);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  scrollPageToTop();
+  requestAnimationFrame(() => {
+    scrollPageToTop();
+  });
 }
 
 function backToClassPicker() {
   document.getElementById('classPortal').hidden = true;
   document.getElementById('classPicker').hidden = false;
   document.title = 'Platform Kelas Axioo — SMK Manbaul Ulum';
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  scrollPageToTop();
+  requestAnimationFrame(scrollPageToTop);
 }
 
 function escapeHTML(value) {
