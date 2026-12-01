@@ -226,9 +226,20 @@ function selectClass(grade) {
   const selectedGrade = Number(grade);
   if (selectedGrade !== 12 && !dataKelas[selectedGrade]) return;
   activeGrade = selectedGrade;
+  document.body.classList.add('portal-open');
 
-  document.getElementById('classPicker').hidden = true;
-  document.getElementById('classPortal').hidden = false;
+  const picker = document.getElementById('classPicker');
+  const portal = document.getElementById('classPortal');
+  const navbar = document.getElementById('navbar');
+  const footer = document.querySelector('.footer');
+
+  picker.hidden = true;
+  picker.style.display = 'none';
+  portal.hidden = false;
+  portal.style.display = 'block';
+  if (navbar) navbar.style.display = '';
+  if (footer) footer.style.display = '';
+
   document.getElementById('xiiContent').hidden = selectedGrade !== 12;
   const editableContent = document.getElementById('editableClassContent');
   editableContent.hidden = selectedGrade === 12;
@@ -252,8 +263,20 @@ function selectClass(grade) {
 }
 
 function backToClassPicker() {
-  document.getElementById('classPortal').hidden = true;
-  document.getElementById('classPicker').hidden = false;
+  document.body.classList.remove('portal-open');
+
+  const picker = document.getElementById('classPicker');
+  const portal = document.getElementById('classPortal');
+  const navbar = document.getElementById('navbar');
+  const footer = document.querySelector('.footer');
+
+  portal.hidden = true;
+  portal.style.display = 'none';
+  picker.hidden = false;
+  picker.style.display = 'flex';
+  if (navbar) navbar.style.display = 'none';
+  if (footer) footer.style.display = 'none';
+
   document.title = 'Platform Kelas Axioo — SMK Manbaul Ulum';
   scrollPageToTop();
   requestAnimationFrame(scrollPageToTop);
