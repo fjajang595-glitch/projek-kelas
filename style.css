@@ -1433,99 +1433,215 @@ body.intro-open { overflow: hidden; }
    RESPONSIVE
 =========================== */
 @media (max-width: 768px) {
-  .intro-logo-wrap { width: min(84vw, 560px); }
-  .intro-skip { right: 24px; bottom: 24px; }
+  :root { --nav-height: 62px; }
 
-  .nav-links { display: none; flex-direction: column; }
-  .nav-links.open {
-    display: flex;
-    position: absolute;
-    top: var(--nav-height);
-    left: 0; right: 0;
-    background: #fff;
-    padding: 1rem;
-    box-shadow: var(--shadow);
-    z-index: 999;
+  .navbar {
+    min-width: 0;
+    padding-inline: 0.75rem;
   }
-  .hamburger { display: block; }
+  .nav-brand { min-width: 0; }
+  .nav-logo { display: none; }
+  .nav-title {
+    max-width: 105px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .nav-subtitle { max-width: 105px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hamburger { flex: 0 0 38px; width: 38px; height: 38px; display: grid; place-items: center; }
+  .nav-links.open {
+    max-height: calc(100svh - var(--nav-height));
+    overflow-y: auto;
+  }
+  .nav-links.open a { display: block; }
 
-  .hero-stats { gap: 0.75rem; }
-  .stat-card { padding: 0.75rem 1rem; min-width: 75px; }
-  .stat-num { font-size: 1.6rem; }
+  .section { min-height: 100svh; }
+  .hero { min-height: calc(100svh - var(--nav-height)); }
+  .hero-content { margin: 0 auto; }
+  .hero-stats { width: 100%; }
+  .stat-card { flex: 1 1 28%; }
 
-  .wali-card { flex-direction: column; text-align: center; }
-  .wali-avatar { margin: 0 auto; }
+  .class-picker {
+    height: auto;
+    min-height: 100svh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    justify-content: flex-start;
+  }
+  .class-cards { width: 100%; }
+  .picker-footer { width: 100%; }
 
-  .jadwal-time { min-width: 90px; font-size: 0.72rem; }
-  .jadwal-ruang { display: none; }
+  .org-level.three-col,
+  .org-level { width: 100%; }
+  .org-level.three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .org-card { width: 100%; min-width: 0; max-width: none; }
+  .seksi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-  #profil, #jadwal, #pengumuman { background-attachment: scroll; }
+  .day-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .day-btn { width: 100%; padding-inline: 0.35rem; }
+  .jadwal-item { width: 100%; }
 
-  /* Galeri Responsive */
-  .lb-prev { left: 0.5rem; width: 42px; height: 42px; font-size: 1rem; }
-  .lb-next { right: 0.5rem; width: 42px; height: 42px; font-size: 1rem; }
-  .lightbox-img { max-height: 60vh; }
-  .lightbox-caption-box { flex-direction: column; gap: 0.4rem; padding: 0.6rem 1rem; border-radius: 16px; }
-}
-
-@media (max-width: 480px) {
-  .intro-logo-wrap { width: 88vw; }
-  .intro-cohort { font-size: clamp(1.15rem, 5vw, 1.5rem); }
-  .intro-skip { right: 16px; bottom: 16px; }
-
-  .page-header h2 { font-size: 1.5rem; }
-  .hero-buttons { flex-direction: column; align-items: center; }
-  .quick-cards { margin-top: -1rem; }
-  .siswa-grid, .guru-grid, .Guru-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .galeri-grid { grid-template-columns: 1fr; }
+  .pengumuman-card, .info-box, .wali-card, .footer-content {
+    min-width: 0;
+  }
+  .footer-content { align-items: flex-start; flex-direction: column; }
+  .footer-links { width: 100%; }
 }
 
 @media (max-width: 600px) {
-  .navbar { padding: 0 1rem; }
-  .container { width: 100%; padding: 1.5rem 1rem 3rem; }
-  .page-header { padding: 2rem 0.75rem 0.75rem; }
-  .page-header h2 { font-size: 1.6rem; }
+  .nav-actions { gap: 0.25rem; }
+  .class-nav-button { width: 38px; }
+  .class-switcher { width: 78px; }
 
-  .hero { min-height: calc(100svh - var(--nav-height)); }
-  .hero-content { width: 100%; padding: 2rem 1rem; }
-  .hero-title { font-size: 2.25rem; overflow-wrap: anywhere; }
-  .hero-school { font-size: 1rem; }
-  .hero-motto { font-size: 1rem; }
-  .hero-stats { gap: 0.5rem; }
-  .stat-card { flex: 1 1 28%; min-width: 0; padding: 0.7rem 0.45rem; }
-  .stat-num { font-size: 1.5rem; }
-  .stat-label { font-size: 0.7rem; }
-  .hero-buttons { width: 100%; max-width: 320px; margin: 0 auto; gap: 0.6rem; }
-  .hero-buttons button { width: 100%; padding: 0.7rem 1rem; }
+  .hero-badge { font-size: 0.78rem; }
+  .hero-title { line-height: 1.12; }
+  .hero-school, .hero-motto { padding-inline: 0.25rem; }
+  .hero-stats { margin-block: 1.25rem; }
 
-  .quick-cards { grid-template-columns: minmax(0, 1fr); padding: 0 1rem 2rem; }
-  .quick-card { min-width: 0; padding: 0.9rem 1rem; }
-  .info-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-  .info-box { min-width: 0; padding: 1rem; }
-  .info-table { table-layout: fixed; }
-  .info-table td { overflow-wrap: anywhere; }
+  .gender-filter { flex-wrap: wrap; }
+  .search-bar { width: 100%; }
 
-  .siswa-grid, .guru-grid, .Guru-grid { gap: 0.65rem; }
-  .siswa-card, .guru-card, .Guru-card { min-width: 0; padding: 0.9rem 0.55rem; }
-  .jadwal-item { gap: 0.65rem; padding: 0.8rem 1rem; }
-  .jadwal-time { min-width: 76px; }
-  .jadwal-info { min-width: 0; }
-  .pengumuman-card { padding: 1rem; }
-  .galeri-grid { grid-template-columns: minmax(0, 1fr); }
-  .lightbox-content { width: calc(100% - 1.5rem); }
+  .org-level.three-col { grid-template-columns: minmax(0, 1fr); }
+  .seksi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .seksi-card { min-width: 0; padding-inline: 0.65rem; }
+
+  .wali-card { width: 100%; }
+  .wali-info { width: 100%; overflow-wrap: anywhere; }
+
+  .galeri-item, .galeri-card { min-width: 0; }
+  .peng-header, .peng-footer { flex-wrap: wrap; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .intro-screen, .intro-screen::before, .intro-logo-wrap, .intro-logo-wrap::before, .intro-logo-wrap::after,
-  .intro-cohort, .intro-progress, .intro-progress span {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+@media (max-width: 380px) {
+  .nav-title { max-width: 88px; font-size: 0.92rem; }
+  .nav-subtitle { max-width: 88px; }
+  .nav-actions { gap: 0.15rem; }
+  .class-switcher { width: 70px; }
+
+  .hero-content { padding-inline: 0.75rem; }
+  .hero-title { font-size: 2rem; }
+  .hero-stats { gap: 0.35rem; }
+  .stat-card { flex-basis: 31%; }
+
+  .siswa-grid, .guru-grid, .Guru-grid { grid-template-columns: minmax(0, 1fr); }
+  .seksi-grid { grid-template-columns: minmax(0, 1fr); }
+  .day-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .picker-heading h1 { font-size: 1.85rem; }
+  .class-card { min-height: 132px; }
+}
+
+/* Mobile viewport safety — keeps every page usable on narrow phones */
+html, body, #classPortal, #xiiContent, #editableClassContent {
+  width: 100%;
+  max-width: 100%;
+}
+html { overflow-x: hidden; }
+body { overflow-x: hidden; }
+img, video, table, pre { max-width: 100%; }
+
+@media (max-width: 768px) {
+  :root { --nav-height: 62px; }
+
+  .navbar {
+    min-width: 0;
+    padding-inline: 0.75rem;
   }
+  .nav-brand { min-width: 0; }
+  .nav-logo { display: none; }
+  .nav-title {
+    max-width: 105px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .nav-subtitle { max-width: 105px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hamburger { flex: 0 0 38px; width: 38px; height: 38px; display: grid; place-items: center; }
+  .nav-links.open {
+    max-height: calc(100svh - var(--nav-height));
+    overflow-y: auto;
+  }
+  .nav-links.open a { display: block; }
+
+  .section { min-height: 100svh; }
+  .hero { min-height: calc(100svh - var(--nav-height)); }
+  .hero-content { margin: 0 auto; }
+  .hero-stats { width: 100%; }
+  .stat-card { flex: 1 1 28%; }
+
+  .class-picker {
+    height: auto;
+    min-height: 100svh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    justify-content: flex-start;
+  }
+  .class-cards { width: 100%; }
+  .picker-footer { width: 100%; }
+
+  .org-level.three-col,
+  .org-level { width: 100%; }
+  .org-level.three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .org-card { width: 100%; min-width: 0; max-width: none; }
+  .seksi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .day-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .day-btn { width: 100%; padding-inline: 0.35rem; }
+  .jadwal-item { width: 100%; }
+
+  .pengumuman-card, .info-box, .wali-card, .footer-content {
+    min-width: 0;
+  }
+  .footer-content { align-items: flex-start; flex-direction: column; }
+  .footer-links { width: 100%; }
 }
 
-[hidden] { display: none !important; }
+@media (max-width: 600px) {
+  .nav-actions { gap: 0.25rem; }
+  .class-nav-button { width: 38px; }
+  .class-switcher { width: 78px; }
 
+  .hero-badge { font-size: 0.78rem; }
+  .hero-title { line-height: 1.12; }
+  .hero-school, .hero-motto { padding-inline: 0.25rem; }
+  .hero-stats { margin-block: 1.25rem; }
+
+  .gender-filter { flex-wrap: wrap; }
+  .search-bar { width: 100%; }
+
+  .org-level.three-col { grid-template-columns: minmax(0, 1fr); }
+  .seksi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .seksi-card { min-width: 0; padding-inline: 0.65rem; }
+
+  .wali-card { width: 100%; }
+  .wali-info { width: 100%; overflow-wrap: anywhere; }
+
+  .galeri-item, .galeri-card { min-width: 0; }
+  .peng-header, .peng-footer { flex-wrap: wrap; }
+}
+
+@media (max-width: 380px) {
+  .nav-title { max-width: 88px; font-size: 0.92rem; }
+  .nav-subtitle { max-width: 88px; }
+  .nav-actions { gap: 0.15rem; }
+  .class-switcher { width: 70px; }
+
+  .hero-content { padding-inline: 0.75rem; }
+  .hero-title { font-size: 2rem; }
+  .hero-stats { gap: 0.35rem; }
+  .stat-card { flex-basis: 31%; }
+
+  .siswa-grid, .guru-grid, .Guru-grid { grid-template-columns: minmax(0, 1fr); }
+  .seksi-grid { grid-template-columns: minmax(0, 1fr); }
+  .day-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .picker-heading h1 { font-size: 1.85rem; }
+  .class-card { min-height: 132px; }
+}
+
+/* ===========================
+   CLASS SELECTOR (PICKER)
+=========================== */
 .class-picker {
   min-height: 100svh;
   display: flex;
@@ -1605,8 +1721,8 @@ body.intro-open { overflow: hidden; }
 .class-mission-title { margin-top: 0.75rem; }
 
 @media (max-width: 1050px) and (min-width: 769px) {
-  .navbar { padding-inline: 1rem; }
-  .nav-links a { padding-inline: 0.55rem; font-size: 0.8rem; }
+  .navbar { padding: 0 1rem; }
+  .nav-links a { padding: 0.55rem; font-size: 0.8rem; }
   .nav-actions { gap: 0.35rem; }
   .class-switch-label { display: none; }
 }

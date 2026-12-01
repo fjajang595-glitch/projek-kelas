@@ -184,7 +184,6 @@ const dataKelas = {
     pengumuman: [], galeri: []
   }
 };
-``
 // ─── STATE ───────────────────────────────────────────────────
 let activeGrade = 12;
 let currentGender = "semua";
@@ -266,48 +265,170 @@ function renderEditableClass(grade) {
   const content = document.getElementById('editableClassContent');
   const days = ['senin', 'selasa', 'rabu', 'kamis', 'jumat'];
   const dayLabels = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
-  const emptyState = message => `<div class="class-empty-state"><i class="fa fa-pen-to-square"></i><p>${message}</p><small>Lengkapi data kelas ${data.label} pada objek dataKelas.${grade} di app.js.</small></div>`;
-  const studentCards = data.siswa.length ? data.siswa.map(student => {
+
+  const emptyState = message => `<div class="class-empty-state"><i class="fa fa-pen-to-square"></i><p>${message}</p><small>Lengkapi data kelas ${escapeHTML(data.label)} pada objek dataKelas.${grade} di app.js.</small></div>`;
+
+  const organizationCards = data.organisasi.length
+    ? data.organisasi.map(role => `<div class="org-card"><div class="org-avatar"><div class="org-avatar-fallback"><i class="fa fa-user"></i></div></div><div class="org-name">Belum diisi</div><div class="org-role"><span class="org-badge">${escapeHTML(role)}</span></div></div>`).join('')
+    : `<div class="org-card top"><div class="org-avatar"><div class="org-avatar-fallback" style="background:#6366f1"><i class="fa fa-user-tie"></i></div></div><div class="org-name">${escapeHTML(data.wali || 'Wali Kelas')}</div><div class="org-role"><span class="org-badge badge-wali">Wali Kelas</span></div></div><div class="org-card"><div class="org-avatar"><div class="org-avatar-fallback" style="background:#f59e0b"><i class="fa fa-crown"></i></div></div><div class="org-name">Belum diisi</div><div class="org-role"><span class="org-badge badge-ketua">Ketua Kelas</span></div></div>`;
+
+  content.innerHTML = `
+    <section class="section active" id="beranda">
+      <div class="hero class-home-hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="hero-badge">Tahun Ajaran ${escapeHTML(data.tahunAjaran || '2026/2027')}</div>
+          <h1 class="hero-title">Kelas ${escapeHTML(data.label)} Axioo</h1>
+          <p class="hero-school">SMK Manbaul Ulum — Kabupaten Cirebon</p>
+          ${data.motto ? `<p class="hero-motto">“${escapeHTML(data.motto)}”</p>` : ''}
+          <div class="hero-stats">
+            <div class="stat-card"><div class="stat-num">${data.siswa.length}</div><div class="stat-label">Siswa</div></div>
+            <div class="stat-card" onclick="showSection('guru')" style="cursor:pointer"><div class="stat-num">${data.guru.length}</div><div class="stat-label">Guru Mapel</div></div>
+            <div class="stat-card"><div class="stat-num">1</div><div class="stat-label">Wali Kelas</div></div>
+            <div class="stat-card"><div class="stat-num">${data.galeri.length}</div><div class="stat-label">Foto</div></div>
+          </div>
+          <div class="hero-buttons">
+            <button class="btn-primary" onclick="showSection('siswa')">Lihat Daftar Siswa</button>
+            <button class="btn-secondary" onclick="showSection('guru')">Lihat Guru Mapel</button>
+            <button class="btn-secondary" onclick="showSection('galeri')">Lihat Galeri</button>
+          </div>
+        </div>
+      </div>
+      <div class="quick-cards">
+        <button class="quick-card" onclick="showSection('jadwal')"><span class="qc-icon" style="background:#6366f1"><i class="fa fa-calendar"></i></span><span><span class="qc-title">Jadwal Pelajaran</span><span class="qc-desc">Senin – Jumat</span></span></button>
+        <button class="quick-card" onclick="showSection('pengumuman')"><span class="qc-icon" style="background:#f59e0b"><i class="fa fa-bullhorn"></i></span><span><span class="qc-title">Pengumuman</span><span class="qc-desc">Informasi kelas</span></span></button>
+        <button class="quick-card" onclick="showSection('struktur')"><span class="qc-icon" style="background:#10b981"><i class="fa fa-sitemap"></i></span><span><span class="qc-title">Struktur Kelas</span><span class="qc-desc">Pengurus & Seksi</span></span></button>
+        <button class="quick-card" onclick="showSection('galeri')"><span class="qc-icon" style="background:#ec4899"><i class="fa fa-images"></i></span><span><span class="qc-title">Galeri Foto</span><span class="qc-desc">Kenangan bersama</span></span></button>
+      </div>
+    </section>
+
+    <section class="section" id="profil">
+      <div class="page-header"><h2>Profil Kelas</h2><p>Mengenal lebih jauh Kelas ${escapeHTML(data.label)} Axioo</p></div>
+      <div class="container">
+        <div class="profile-card wali-card">
+          <div class="wali-avatar"><i class="fa fa-user-tie"></i></div>
+          <div class="wali-info"><div class="wali-badge">Wali Kelas</div><h3>${escapeHTML(data.wali || 'Belum diisi')}</h3><p><i class="fa fa-book"></i> Mengajar: -</p><p><i class="fa fa-phone"></i> -</p></div>
+        </div>
+        <div class="info-grid">
+          <div class="info-box"><i class="fa fa-school info-icon" style="color:#6366f1"></i><h4>Identitas Kelas</h4><table class="info-table"><tr><td>Nama Kelas</td><td>${escapeHTML(data.label)} Axioo</td></tr><tr><td>Jurusan</td><td>${escapeHTML(data.jurusan || 'TJKT (Teknik Jaringan Komputer dan Telekomunikasi)')}</td></tr><tr><td>Kampus</td><td>${escapeHTML(data.kampus || 'SMK Manbaul Ulum')}</td></tr><tr><td>Kapasitas</td><td>${escapeHTML(data.kapasitas || `${data.siswa.length} Siswa`)}</td></tr><tr><td>T.A.</td><td>${escapeHTML(data.tahunAjaran || '2026/2027')}</td></tr></table></div>
+          <div class="info-box"><i class="fa fa-heart info-icon" style="color:#ec4899"></i><h4>Visi &amp; Misi Kelas</h4><p><strong>Visi:</strong> ${escapeHTML(data.visi || 'Menjadi kelas unggulan yang berprestasi, berkarakter, dan berdedikasi tinggi.')}</p><p style="margin-top:0.75rem"><strong>Misi:</strong></p>${data.misi.length ? `<ul style="margin-left:1rem;margin-top:0.25rem;line-height:1.8">${data.misi.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul>` : `<ul style="margin-left:1rem;margin-top:0.25rem;line-height:1.8"><li>Meningkatkan semangat belajar bersama</li><li>Menjaga kerukunan dan kekompakan</li><li>Aktif dalam kegiatan sekolah</li><li>Berprestasi di bidang akademik &amp; non-akademik</li></ul>`}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="struktur">
+      <div class="page-header"><h2>Struktur Organisasi Kelas</h2><p>Pengurus Kelas ${escapeHTML(data.label)} Axioo Periode ${escapeHTML(data.tahunAjaran || '2026/2027')}</p></div>
+      <div class="container"><div class="org-chart"><div class="org-level three-col">${organizationCards}</div><div class="org-line"></div><p style="text-align:center;color:#64748b;margin:0 0 1rem;font-weight:600">Seksi-Seksi</p><div class="seksi-grid class-org-grid"><div class="class-empty-state"><i class="fa fa-sitemap"></i><p>Struktur seksi belum ditambahkan</p><small>Tambahkan data organisasi pada dataKelas.${grade}.organisasi.</small></div></div></div></div>
+    </section>
+
+    <section class="section" id="siswa">
+      <div class="page-header"><h2>Daftar Siswa</h2><p>Kelas ${escapeHTML(data.label)} Axioo — ${data.siswa.length} siswa terdaftar</p></div>
+      <div class="container">
+        <div class="search-bar"><i class="fa fa-search"></i><input type="text" id="editableSearchSiswa" placeholder="Cari nama atau kata-kata siswa..." oninput="filterEditableSiswa()" /></div>
+        <div class="gender-filter"><button class="filter-btn active" onclick="filterEditableGender('semua', this)">Semua</button><button class="filter-btn" onclick="filterEditableGender('L', this)">Laki-laki</button><button class="filter-btn" onclick="filterEditableGender('P', this)">Perempuan</button></div>
+        <div class="siswa-grid" id="editableSiswaGrid">${renderEditableStudentCards(data.siswa)}</div>
+      </div>
+    </section>
+
+    <section class="section" id="guru">
+      <div class="page-header"><h2>Daftar Guru Mapel</h2><p>Kelas ${escapeHTML(data.label)} Axioo — ${data.guru.length} Guru Mapel</p></div>
+      <div class="container">
+        <div class="search-bar"><i class="fa fa-search"></i><input type="text" id="editableSearchGuru" placeholder="Cari nama atau mapel guru..." oninput="filterEditableGuru()" /></div>
+        <div class="gender-filter"><button class="filter-btn active" onclick="filterEditableGuruGender('semua', this)">Semua</button><button class="filter-btn" onclick="filterEditableGuruGender('L', this)">Laki-laki</button><button class="filter-btn" onclick="filterEditableGuruGender('P', this)">Perempuan</button></div>
+        <div class="guru-grid" id="editableGuruGrid">${renderEditableTeacherCards(data.guru)}</div>
+      </div>
+    </section>
+
+    <section class="section" id="jadwal">
+      <div class="page-header"><h2>Jadwal Pelajaran</h2><p>Semester Ganjil ${escapeHTML(data.tahunAjaran || '2026/2027')}</p></div>
+      <div class="container"><div class="day-tabs">${days.map((day, index) => `<button class="day-btn ${index === 0 ? 'active' : ''}" onclick="showEditableDay('${day}', this)">${dayLabels[index]}</button>`).join('')}</div><div class="jadwal-container" id="editableSchedule">${editableScheduleMarkup(data.jadwal.senin, emptyState)}</div></div>
+    </section>
+
+    <section class="section" id="pengumuman">
+      <div class="page-header"><h2>Pengumuman</h2><p>Info terbaru untuk Kelas ${escapeHTML(data.label)} Axioo</p></div>
+      <div class="container"><div class="pengumuman-list">${data.pengumuman.length ? data.pengumuman.map(item => `<article class="pengumuman-card"><div class="peng-header"><span class="peng-badge info"><i class="fa fa-info-circle"></i> ${escapeHTML(item.kategori || 'Info')}</span><span class="peng-date">${escapeHTML(item.tanggal || '')}</span></div><h3>${escapeHTML(item.judul)}</h3><p>${escapeHTML(item.isi)}</p></article>`).join('') : emptyState('Belum ada pengumuman untuk kelas ini.')}</div></div>
+    </section>
+
+    <section class="section" id="galeri">
+      <div class="page-header"><h2>Galeri Foto 📸</h2><p>Momen seru dan kenangan Kelas ${escapeHTML(data.label)} Axioo</p></div>
+      <div class="container"><div class="galeri-grid" id="editableGaleriGrid">${data.galeri.length ? data.galeri.map((item, index) => `<div class="galeri-item" onclick="openEditableLightbox(${index})"><div class="galeri-thumb-wrap"><img src="${escapeHTML(item.foto)}" alt="${escapeHTML(item.judul)}" class="galeri-img" loading="lazy" /><div class="galeri-hover-info"><span class="galeri-view-pill"><i class="fa fa-expand"></i> Buka Foto</span></div></div><div class="galeri-info"><div class="galeri-title">${escapeHTML(item.judul)}</div></div></div>`).join('') : emptyState('Belum ada foto di galeri kelas ini.')}</div></div>
+    </section>`;
+
+  showSection('beranda');
+}
+
+function renderEditableStudentCards(students) {
+  if (!students.length) return '<div class="class-empty-state"><i class="fa fa-users"></i><p>Data siswa belum ditambahkan.</p></div>';
+  return students.map((student, index) => {
     const gender = student.gender === 'L' ? 'L' : 'P';
     const initials = getInitials(student.nama);
     const photo = student.foto
-      ? `<div class="siswa-foto-wrap"><img src="${escapeHTML(student.foto)}" alt="Foto ${escapeHTML(student.nama)}" class="siswa-foto" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><div class="siswa-avatar avatar-${gender}" style="display:none">${initials}</div></div>`
+      ? `<div class="siswa-foto-wrap"><img src="${escapeHTML(student.foto)}" alt="Foto ${escapeHTML(student.nama)}" class="siswa-foto" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><div class="siswa-avatar avatar-${gender}" style="display:flex">${initials}</div></div>`
       : `<div class="siswa-avatar avatar-${gender}">${initials}</div>`;
-    return `<article class="siswa-card"><div class="siswa-card-photo">${photo}</div><div class="siswa-no">No. ${escapeHTML(student.no)}</div><div class="siswa-name">${escapeHTML(student.nama)}</div><div class="siswa-quote">${student.kataKata ? `“${escapeHTML(student.kataKata)}”` : ''}</div><span class="siswa-gender-tag gender-${gender}">${gender === 'L' ? '♂ Laki-laki' : '♀ Perempuan'}</span></article>`;
-  }).join('') : emptyState('Data siswa belum ditambahkan.');
-  const teacherCards = data.guru.length ? data.guru.map((teacher, index) => {
+    return `<article class="siswa-card" style="animation-delay:${index * 0.04}s">${photo}<div class="siswa-no">No. ${escapeHTML(student.no)}</div><div class="siswa-name">${escapeHTML(student.nama)}</div><div class="siswa-quote">${student.kataKata ? `“${escapeHTML(student.kataKata)}”` : ''}</div><span class="siswa-gender-tag gender-${gender}">${gender === 'L' ? '♂ Laki-laki' : '♀ Perempuan'}</span></article>`;
+  }).join('');
+}
+
+function renderEditableTeacherCards(teachers) {
+  if (!teachers.length) return '<div class="class-empty-state"><i class="fa fa-user-tie"></i><p>Data guru belum ditambahkan.</p></div>';
+  return teachers.map((teacher, index) => {
     const gender = teacher.gender === 'L' ? 'L' : 'P';
     const initials = getInitials(teacher.nama);
     const photo = teacher.foto
       ? `<div class="guru-foto-wrap"><img src="${escapeHTML(teacher.foto)}" alt="Foto ${escapeHTML(teacher.nama)}" class="guru-foto" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><div class="guru-avatar avatar-${gender}" style="display:flex">${initials}</div></div>`
       : `<div class="guru-avatar avatar-${gender}">${initials}</div>`;
     return `<article class="guru-card" style="animation-delay:${index * 0.04}s">${photo}<div class="guru-no">No. ${escapeHTML(teacher.no)}</div><div class="guru-name">${escapeHTML(teacher.nama)}</div><div class="guru-mapel"><i class="fa fa-book-open"></i> ${escapeHTML(teacher.mapel)}</div><span class="guru-gender-tag gender-${gender}">${gender === 'L' ? '♂ Laki-laki' : '♀ Perempuan'}</span></article>`;
-  }).join('') : emptyState('Data guru belum ditambahkan.');
-  const organization = data.organisasi.length ? data.organisasi.map(role => `<div class="org-card"><div class="org-avatar-fallback">?</div><div class="org-name">Belum diisi</div><div class="org-role"><span class="org-badge">${escapeHTML(role)}</span></div></div>`).join('') : emptyState('Struktur organisasi belum ditambahkan.');
+  }).join('');
+}
 
-  content.innerHTML = `
-    <section class="section active" id="beranda">
-      <div class="hero class-home-hero"><div class="hero-overlay"></div><div class="hero-content">
-        ${data.tahunAjaran ? `<div class="hero-badge">Tahun Ajaran ${escapeHTML(data.tahunAjaran)}</div>` : ''}
-        <h1 class="hero-title">Kelas ${escapeHTML(data.label)} Axioo</h1>
-        <p class="hero-school">SMK Manbaul Ulum · Kabupaten Cirebon</p>${data.motto ? `<p class="hero-motto">“${escapeHTML(data.motto)}”</p>` : ''}
-        <div class="hero-stats"><div class="stat-card"><div class="stat-num">${data.siswa.length}</div><div class="stat-label">Siswa</div></div><div class="stat-card"><div class="stat-num">${data.guru.length}</div><div class="stat-label">Guru</div></div><div class="stat-card"><div class="stat-num">${data.galeri.length}</div><div class="stat-label">Foto</div></div></div>
-        <div class="hero-buttons"><button class="btn-primary" onclick="showSection('profil')">Profil Kelas</button><button class="btn-secondary" onclick="showSection('pengumuman')">Pengumuman</button></div>
-      </div></div>
-      <div class="quick-cards"><button class="quick-card" onclick="showSection('siswa')"><span class="qc-icon" style="background:#6366f1"><i class="fa fa-users"></i></span><span><span class="qc-title">Data Siswa</span><span class="qc-desc">${data.siswa.length} siswa</span></span></button><button class="quick-card" onclick="showSection('jadwal')"><span class="qc-icon" style="background:#f59e0b"><i class="fa fa-calendar"></i></span><span><span class="qc-title">Jadwal Pelajaran</span><span class="qc-desc">Senin – Jumat</span></span></button><button class="quick-card" onclick="showSection('struktur')"><span class="qc-icon" style="background:#10b981"><i class="fa fa-sitemap"></i></span><span><span class="qc-title">Struktur Kelas</span><span class="qc-desc">Pengurus & seksi</span></span></button><button class="quick-card" onclick="showSection('galeri')"><span class="qc-icon" style="background:#ec4899"><i class="fa fa-images"></i></span><span><span class="qc-title">Galeri Foto</span><span class="qc-desc">Dokumentasi kelas</span></span></button></div>
-    </section>
-    <section class="section" id="profil"><div class="page-header"><h2>Profil Kelas</h2><p>Mengenal lebih jauh Kelas ${escapeHTML(data.label)} Axioo</p></div><div class="container"><div class="profile-card wali-card"><div class="wali-avatar"><i class="fa fa-user-tie"></i></div><div class="wali-info"><div class="wali-badge">Wali Kelas</div><h3>${escapeHTML(data.wali || 'Belum diisi')}</h3></div></div><div class="info-grid"><div class="info-box"><i class="fa fa-school info-icon" style="color:#6366f1"></i><h4>Identitas Kelas</h4><table class="info-table"><tr><td>Nama Kelas</td><td>${escapeHTML(data.label)} Axioo</td></tr><tr><td>Jurusan</td><td>${escapeHTML(data.jurusan || 'Belum diisi')}</td></tr><tr><td>Kampus</td><td>${escapeHTML(data.kampus || 'Belum diisi')}</td></tr><tr><td>Kapasitas</td><td>${escapeHTML(data.kapasitas || 'Belum diisi')}</td></tr><tr><td>T.A.</td><td>${escapeHTML(data.tahunAjaran || 'Belum diisi')}</td></tr></table></div><div class="info-box"><i class="fa fa-heart info-icon" style="color:#ec4899"></i><h4>Visi & Misi Kelas</h4><p><strong>Visi:</strong> ${escapeHTML(data.visi || 'Belum diisi')}</p><p class="class-mission-title"><strong>Misi:</strong></p>${data.misi.length ? `<ul>${data.misi.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul>` : '<p>Belum diisi</p>'}</div></div></div></section>
-    <section class="section" id="struktur"><div class="page-header"><h2>Struktur Organisasi Kelas</h2><p>Pengurus Kelas ${escapeHTML(data.label)} Axioo</p></div><div class="container"><div class="org-chart"><div class="seksi-grid class-org-grid">${organization}</div></div></div></section>
-    <section class="section" id="siswa"><div class="page-header"><h2>Data Siswa</h2><p>Kelas ${escapeHTML(data.label)} Axioo · ${data.siswa.length} siswa terdaftar</p></div><div class="container"><div class="siswa-grid">${studentCards}</div></div></section>
-    <section class="section" id="guru"><div class="page-header"><h2>Data Guru</h2><p>Kelas ${escapeHTML(data.label)} Axioo · ${data.guru.length} Guru Mapel</p></div><div class="container"><div class="guru-grid">${teacherCards}</div></div></section>
-    <section class="section" id="jadwal"><div class="page-header"><h2>Jadwal Pelajaran</h2><p>Kelas ${escapeHTML(data.label)} Axioo · Semester berjalan</p></div><div class="container"><div class="day-tabs">${days.map((day, index) => `<button class="day-btn ${index === 0 ? 'active' : ''}" onclick="showEditableDay('${day}', this)">${dayLabels[index]}</button>`).join('')}</div><div class="jadwal-container" id="editableSchedule">${editableScheduleMarkup(data.jadwal.senin, emptyState)}</div></div></section>
-    <section class="section" id="pengumuman"><div class="page-header"><h2>Pengumuman</h2><p>Informasi untuk Kelas ${escapeHTML(data.label)} Axioo</p></div><div class="container"><div class="pengumuman-list">${data.pengumuman.length ? data.pengumuman.map(item => `<article class="pengumuman-card"><div class="peng-header"><span class="peng-badge info">${escapeHTML(item.kategori || 'Info')}</span><span class="peng-date">${escapeHTML(item.tanggal || '')}</span></div><h3>${escapeHTML(item.judul)}</h3><p>${escapeHTML(item.isi)}</p></article>`).join('') : emptyState('Belum ada pengumuman untuk kelas ini.')}</div></div></section>
-    <section class="section" id="galeri"><div class="page-header"><h2>Galeri Foto</h2><p>Momen Kelas ${escapeHTML(data.label)} Axioo</p></div><div class="container"><div class="galeri-grid">${data.galeri.length ? data.galeri.map(item => `<article class="galeri-item"><img class="galeri-img" src="${escapeHTML(item.foto)}" alt="${escapeHTML(item.judul)}" loading="lazy"><div class="galeri-info"><div class="galeri-title">${escapeHTML(item.judul)}</div></div></article>`).join('') : emptyState('Belum ada foto di galeri kelas ini.')}</div></div></section>`;
-  showSection('beranda');
+let editableSiswaGender = 'semua';
+let editableGuruGender = 'semua';
+
+function filterEditableSiswa() {
+  const data = dataKelas[activeGrade];
+  if (!data) return;
+  const query = (document.getElementById('editableSearchSiswa')?.value || '').toLowerCase();
+  const filtered = data.siswa.filter(student => {
+    const matchesQuery = student.nama.toLowerCase().includes(query) || (student.kataKata || '').toLowerCase().includes(query);
+    return matchesQuery && (editableSiswaGender === 'semua' || student.gender === editableSiswaGender);
+  });
+  document.getElementById('editableSiswaGrid').innerHTML = filtered.length ? renderEditableStudentCards(filtered) : '<div class="class-empty-state"><i class="fa fa-search"></i><p>Tidak ada siswa yang ditemukan.</p></div>';
+}
+
+function filterEditableGender(gender, button) {
+  editableSiswaGender = gender;
+  document.querySelectorAll('#editableClassContent #siswa .filter-btn').forEach(item => item.classList.remove('active'));
+  button.classList.add('active');
+  filterEditableSiswa();
+}
+
+function filterEditableGuru() {
+  const data = dataKelas[activeGrade];
+  if (!data) return;
+  const query = (document.getElementById('editableSearchGuru')?.value || '').toLowerCase();
+  const filtered = data.guru.filter(teacher => {
+    const matchesQuery = teacher.nama.toLowerCase().includes(query) || (teacher.mapel || '').toLowerCase().includes(query);
+    return matchesQuery && (editableGuruGender === 'semua' || teacher.gender === editableGuruGender);
+  });
+  document.getElementById('editableGuruGrid').innerHTML = filtered.length ? renderEditableTeacherCards(filtered) : '<div class="class-empty-state"><i class="fa fa-search"></i><p>Tidak ada guru yang ditemukan.</p></div>';
+}
+
+function filterEditableGuruGender(gender, button) {
+  editableGuruGender = gender;
+  document.querySelectorAll('#editableClassContent #guru .filter-btn').forEach(item => item.classList.remove('active'));
+  button.classList.add('active');
+  filterEditableGuru();
 }
 
 function editableScheduleMarkup(items, emptyState) {
-  return items.length ? items.map(item => `<div class="jadwal-item"><div class="jadwal-time">${escapeHTML(item.waktu || '')}</div><div class="jadwal-color" style="background:#6366f1"></div><div class="jadwal-info"><div class="jadwal-mapel">${escapeHTML(item.mapel || '')}</div><div class="jadwal-guru">${escapeHTML(item.guru || '')}</div></div></div>`).join('') : emptyState('Jadwal hari ini belum ditambahkan.');
+  if (!items || !items.length) return emptyState('Jadwal hari ini belum ditambahkan.');
+  return items.map(item => {
+    if (item.istirahat) {
+      return `<div class="jadwal-item jadwal-istirahat">☕ ${escapeHTML(item.mapel)} &nbsp;|&nbsp; ${escapeHTML(item.waktu)}</div>`;
+    }
+    const color = warna[item.mapel] || '#94a3b8';
+    return `<div class="jadwal-item"><div class="jadwal-time">🕐 ${escapeHTML(item.waktu || '')}</div><div class="jadwal-color" style="background:${color}"></div><div class="jadwal-info"><div class="jadwal-mapel">${escapeHTML(item.mapel || '')}</div><div class="jadwal-guru"><i class="fa fa-user" style="font-size:0.7rem"></i> ${escapeHTML(item.guru || '')}</div></div></div>`;
+  }).join('');
 }
 
 function showEditableDay(day, button) {
@@ -315,382 +436,24 @@ function showEditableDay(day, button) {
   if (!data) return;
   document.querySelectorAll('#editableClassContent .day-btn').forEach(item => item.classList.remove('active'));
   button.classList.add('active');
-  const emptyState = message => `<div class="class-empty-state"><i class="fa fa-calendar-days"></i><p>${message}</p><small>Lengkapi data kelas ${data.label} pada objek dataKelas.${activeGrade} di app.js.</small></div>`;
+  const emptyState = message => `<div class="class-empty-state"><i class="fa fa-calendar-days"></i><p>${message}</p><small>Lengkapi jadwal kelas ${escapeHTML(data.label)} pada objek dataKelas.${activeGrade}.jadwal.</small></div>`;
   document.getElementById('editableSchedule').innerHTML = editableScheduleMarkup(data.jadwal[day] || [], emptyState);
 }
 
-function toggleMenu() {
-  document.getElementById('navLinks').classList.toggle('open');
-}
+let editableLightboxIndex = 0;
 
-// ─── INITIALS HELPER ─────────────────────────────────────────
-function getInitials(nama) {
-  const cleaned = nama.replace(/^(Bpk\.?|Ibu\.?|Pak\.?)\s+/i, '').trim();
-  const parts = cleaned.split(' ').filter(p => !p.includes('.') && p.length > 0);
-  if (parts.length === 0) return cleaned.slice(0, 2).toUpperCase();
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return (parts[0][0] + parts[1][0]).toUpperCase();
-}
-
-// ─── SISWA ───────────────────────────────────────────────────
-function renderSiswa(filter = '') {
-  const grid = document.getElementById('siswaGrid');
-  if (!grid) return;
-  const lowerFilter = filter.toLowerCase();
-
-  const filtered = dataSiswa.filter(s => {
-    const matchQuery  = s.nama.toLowerCase().includes(lowerFilter) || (s.kataKata && s.kataKata.toLowerCase().includes(lowerFilter));
-    const matchGender = currentGender === 'semua' || s.gender === currentGender;
-    return matchQuery && matchGender;
-  });
-
-  if (filtered.length === 0) {
-    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:3rem">
-      <i class="fa fa-search" style="font-size:2rem;margin-bottom:0.5rem;display:block"></i>
-      Tidak ada siswa yang ditemukan.
-    </div>`;
-    return;
-  }
-
-  grid.innerHTML = filtered.map((s, i) => {
-    const initials = getInitials(s.nama);
-    const avatarFallback = `
-      <div class="siswa-avatar avatar-${s.gender}" id="avatar-init-${s.no}">${initials}</div>
-    `;
-    const fotoEl = s.foto ? `
-      <div class="siswa-foto-wrap">
-        <img
-          src="${s.foto}"
-          alt="Foto ${s.nama}"
-          class="siswa-foto"
-          onerror="this.style.display='none'; const el = document.getElementById('avatar-init-${s.no}'); if (el) el.style.display='flex';"
-          onload="const el = document.getElementById('avatar-init-${s.no}'); if (el) el.style.display='none'; this.style.display='block';"
-        />
-        <div class="siswa-avatar avatar-${s.gender}" id="avatar-init-${s.no}" style="display:flex">${initials}</div>
-      </div>
-    ` : avatarFallback;
-
-    return `
-    <div class="siswa-card" style="animation-delay:${i * 0.04}s">
-      ${fotoEl}
-      <div class="siswa-no">No. ${s.no}</div>
-      <div class="siswa-name">${s.nama}</div>
-      <div class="siswa-quote">${s.kataKata ? `“${s.kataKata}”` : ''}</div>
-      <span class="siswa-gender-tag gender-${s.gender}">
-        ${s.gender === 'L' ? '♂ Laki-laki' : '♀ Perempuan'}
-      </span>
-    </div>
-  `;
-  }).join('');
-}
-
-function filterSiswa() {
-  const q = document.getElementById('searchInput')?.value || '';
-  renderSiswa(q);
-}
-
-function filterGender(gender, btn) {
-  currentGender = gender;
-  document.querySelectorAll('#siswaGenderFilter .filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  const q = document.getElementById('searchInput')?.value || '';
-  renderSiswa(q);
-}
-
-// ─── GURU ───────────────────────────────────────────────────
-function renderGuru(filter = '') {
-  const grid = document.getElementById('guruGrid');
-  if (!grid) return;
-  const lowerFilter = filter.toLowerCase();
-
-  const filtered = dataGuru.filter(g => {
-    const matchName   = g.nama.toLowerCase().includes(lowerFilter) || (g.mapel && g.mapel.toLowerCase().includes(lowerFilter));
-    const matchGender = currentGuruGender === 'semua' || g.gender === currentGuruGender;
-    return matchName && matchGender;
-  });
-
-  if (filtered.length === 0) {
-    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:3rem">
-      <i class="fa fa-search" style="font-size:2rem;margin-bottom:0.5rem;display:block"></i>
-      Tidak ada guru yang ditemukan.
-    </div>`;
-    return;
-  }
-
-  grid.innerHTML = filtered.map((g, i) => {
-    const initials = getInitials(g.nama);
-    const avatarFallback = `
-      <div class="guru-avatar avatar-${g.gender}" id="guru-avatar-init-${g.no}">${initials}</div>
-    `;
-    const fotoEl = g.foto ? `
-      <div class="guru-foto-wrap">
-        <img
-          src="${g.foto}"
-          alt="Foto ${g.nama}"
-          class="guru-foto"
-          onerror="this.style.display='none'; const el = document.getElementById('guru-avatar-init-${g.no}'); if (el) el.style.display='flex';"
-          onload="const el = document.getElementById('guru-avatar-init-${g.no}'); if (el) el.style.display='none'; this.style.display='block';"
-        />
-        <div class="guru-avatar avatar-${g.gender}" id="guru-avatar-init-${g.no}" style="display:flex">${initials}</div>
-      </div>
-    ` : avatarFallback;
-
-    return `
-    <div class="guru-card" style="animation-delay:${i * 0.04}s">
-      ${fotoEl}
-      <div class="guru-no">No. ${g.no}</div>
-      <div class="guru-name">${g.nama}</div>
-      <div class="guru-mapel"><i class="fa fa-book-open"></i> ${g.mapel}</div>
-      <span class="guru-gender-tag gender-${g.gender}">
-        ${g.gender === 'L' ? '♂ Laki-laki' : '♀ Perempuan'}
-      </span>
-    </div>
-  `;
-  }).join('');
-}
-
-function filterGuru() {
-  const q = document.getElementById('searchGuruInput')?.value || '';
-  renderGuru(q);
-}
-
-function filterGuruGender(gender, btn) {
-  currentGuruGender = gender;
-  document.querySelectorAll('#guruGenderFilter .filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  const q = document.getElementById('searchGuruInput')?.value || '';
-  renderGuru(q);
-}
-
-// ─── JADWAL ──────────────────────────────────────────────────
-function renderJadwal(hari) {
-  const container = document.getElementById('jadwalContainer');
-  const items = dataJadwal[hari] || [];
-
-  container.innerHTML = items.map(item => {
-    if (item.istirahat) {
-      return `<div class="jadwal-item jadwal-istirahat">
-        ☕ ${item.mapel} &nbsp;|&nbsp; ${item.waktu}
-      </div>`;
-    }
-    const color = warna[item.mapel] || '#94a3b8';
-    return `<div class="jadwal-item">
-      <div class="jadwal-time">🕐 ${item.waktu}</div>
-      <div class="jadwal-color" style="background:${color}"></div>
-      <div class="jadwal-info">
-        <div class="jadwal-mapel">${item.mapel}</div>
-        <div class="jadwal-guru"><i class="fa fa-user" style="font-size:0.7rem"></i> ${item.guru}</div>
-      </div>
-      <div class="jadwal-ruang"></div>
-    </div>`;
-  }).join('');
-}
-
-function showDay(hari, btn) {
-  document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  renderJadwal(hari);
-}
-
-// ─── PENGUMUMAN ──────────────────────────────────────────────
-function toggleDetail(btn) {
-  const card   = btn.closest('.pengumuman-card');
-  const detail = card.querySelector('.peng-detail');
-  const isHidden = detail.classList.contains('hidden');
-  detail.classList.toggle('hidden');
-  btn.textContent = isHidden ? 'Tutup' : 'Selengkapnya';
-}
-
-// ─── GALERI (AESTHETIC & SANTAI) ─────────────────────────────
-function getLikesData() {
-  try {
-    return JSON.parse(localStorage.getItem('xii_axioo_galeri_likes') || '{}');
-  } catch(e) {
-    return {};
-  }
-}
-
-function togglePhotoLike(id, event) {
-  if (event) {
-    event.stopPropagation();
-    event.preventDefault();
-  }
-  const likes = getLikesData();
-  likes[id] = !likes[id];
-  localStorage.setItem('xii_axioo_galeri_likes', JSON.stringify(likes));
-  renderGaleri();
-}
-
-function renderGaleri() {
-  const grid = document.getElementById('galeriGrid');
-  if (!grid) return;
-
-  currentLightboxList = dataGaleri;
-  const userLikes = getLikesData();
-
-  grid.innerHTML = dataGaleri.map((g, index) => {
-    const isLiked = !!userLikes[g.id];
-
-    return `
-      <div class="galeri-item" onclick="openLightboxByIndex(${index})" style="animation-delay:${index * 0.03}s">
-        <div class="galeri-thumb-wrap">
-          <img src="${g.foto}" alt="${g.title}" class="galeri-img" loading="lazy" />
-          <button class="galeri-like-btn ${isLiked ? 'liked' : ''}" onclick="togglePhotoLike(${g.id}, event)" title="Suka foto ini">
-            <i class="${isLiked ? 'fa' : 'far'} fa-heart"></i>
-          </button>
-          <div class="galeri-hover-info">
-            <span class="galeri-view-pill"><i class="fa fa-expand"></i> Buka Foto</span>
-          </div>
-        </div>
-        <div class="galeri-info">
-          <div class="galeri-title">${g.title}</div>
-          ${isLiked ? '<span class="galeri-liked-tag"><i class="fa fa-heart"></i> Disukai</span>' : ''}
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-// ─── LIGHTBOX ────────────────────────────────────────────────
-function openLightboxByIndex(index) {
-  if (!currentLightboxList.length) currentLightboxList = dataGaleri;
-  currentLightboxIndex = (index + currentLightboxList.length) % currentLightboxList.length;
-  updateLightbox();
-  const lb = document.getElementById('lightbox');
-  if (lb) lb.classList.add('open');
+function openEditableLightbox(index) {
+  const data = dataKelas[activeGrade];
+  if (!data || !data.galeri.length) return;
+  currentLightboxList = data.galeri;
+  editableLightboxIndex = (index + data.galeri.length) % data.galeri.length;
+  currentLightboxIndex = editableLightboxIndex;
+  const item = data.galeri[editableLightboxIndex];
+  const caption = document.getElementById('lightboxCaption');
+  const counter = document.getElementById('lightboxCounter');
+  document.getElementById('lightboxImg').innerHTML = `<img src="${escapeHTML(item.foto)}" alt="${escapeHTML(item.judul)}" class="lightbox-img" />`;
+  if (caption) caption.innerHTML = `<span class="lb-title">${escapeHTML(item.judul)}</span>`;
+  if (counter) counter.textContent = `${editableLightboxIndex + 1} / ${data.galeri.length}`;
+  document.getElementById('lightbox').classList.add('open');
   document.body.style.overflow = 'hidden';
-}
-
-function updateLightbox() {
-  const item = currentLightboxList[currentLightboxIndex];
-  if (!item) return;
-
-  const imgBox = document.getElementById('lightboxImg');
-  const captionEl = document.getElementById('lightboxCaption');
-  const counterEl = document.getElementById('lightboxCounter');
-
-  if (imgBox) {
-    imgBox.innerHTML = `<img src="${item.foto}" alt="${item.title}" class="lightbox-img" />`;
-  }
-  if (captionEl) {
-    captionEl.innerHTML = `<span class="lb-title">${item.title}</span>`;
-  }
-  if (counterEl) {
-    counterEl.textContent = `${currentLightboxIndex + 1} / ${currentLightboxList.length}`;
-  }
-}
-
-function navLightbox(step) {
-  if (!currentLightboxList.length) return;
-  currentLightboxIndex = (currentLightboxIndex + step + currentLightboxList.length) % currentLightboxList.length;
-  updateLightbox();
-}
-
-function closeLightbox(event) {
-  if (event && event.target && event.target.closest('.lightbox-content')) return;
-  const lb = document.getElementById('lightbox');
-  if (lb) lb.classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-// Keyboard shortcuts for lightbox
-document.addEventListener('keydown', e => {
-  const lb = document.getElementById('lightbox');
-  if (lb && lb.classList.contains('open')) {
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') navLightbox(-1);
-    if (e.key === 'ArrowRight') navLightbox(1);
-  }
-});
-
-// Mobile touch swipe
-let touchStartX = 0;
-let touchEndX = 0;
-document.addEventListener('touchstart', e => {
-  const lb = document.getElementById('lightbox');
-  if (lb && lb.classList.contains('open') && e.changedTouches && e.changedTouches[0]) {
-    touchStartX = e.changedTouches[0].screenX;
-  }
-}, { passive: true });
-
-document.addEventListener('touchend', e => {
-  const lb = document.getElementById('lightbox');
-  if (lb && lb.classList.contains('open') && e.changedTouches && e.changedTouches[0]) {
-    touchEndX = e.changedTouches[0].screenX;
-    const diff = touchEndX - touchStartX;
-    if (Math.abs(diff) > 45) {
-      if (diff < 0) navLightbox(1);
-      else navLightbox(-1);
-    }
-  }
-}, { passive: true });
-
-// Navbar scroll effect
-window.addEventListener('scroll', () => {
-  const navbar = document.getElementById('navbar');
-  if (window.scrollY > 20) {
-    navbar.style.boxShadow = '0 4px 30px rgba(0,0,0,0.15)';
-  } else {
-    navbar.style.boxShadow = '';
-  }
-});
-
-// ─── INIT ────────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', () => {
-  const introScreen = document.getElementById('introScreen');
-  const introSkip = document.getElementById('introSkip');
-
-  if (introScreen) {
-    const pageElements = Array.from(document.body.children).filter(element => element !== introScreen);
-    document.body.classList.add('intro-open');
-    pageElements.forEach(element => { element.inert = true; });
-    introSkip?.focus({ preventScroll: true });
-    let introTimer;
-
-    const finishIntro = () => {
-      if (introScreen.classList.contains('is-leaving')) return;
-      window.clearTimeout(introTimer);
-      introScreen.classList.add('is-leaving');
-      introScreen.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('intro-open');
-      pageElements.forEach(element => { element.inert = false; });
-      introSkip?.blur();
-      document.removeEventListener('keydown', skipIntroWithEscape);
-    };
-    const skipIntroWithEscape = event => {
-      if (event.key === 'Escape') finishIntro();
-    };
-
-    introSkip?.addEventListener('click', finishIntro);
-    document.addEventListener('keydown', skipIntroWithEscape);
-    introTimer = window.setTimeout(finishIntro, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 550 : 4400);
-  }
-
-  document.getElementById('classSwitcher')?.addEventListener('change', event => selectClass(event.target.value));
-
-  // Set first nav link active
-  const firstLink = document.querySelector('.nav-links a');
-  if (firstLink) firstLink.classList.add('active');
-
-  // Pre-render grids
-  renderSiswa();
-  renderGuru();
-  renderGaleri();
-
-  // Animate stat counters
-  animateCounter('countSiswa', 0, dataSiswa.length, 1200);
-  animateCounter('countGuru', 0, dataGuru.length, 1200);
-});
-
-function animateCounter(id, start, end, duration) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const range = end - start;
-  const step  = Math.ceil(duration / range);
-  let current = start;
-  const timer = setInterval(() => {
-    current++;
-    el.textContent = current;
-    if (current >= end) clearInterval(timer);
-  }, step);
 }
