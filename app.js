@@ -166,14 +166,6 @@ const dataGaleri = [
   { id: 17, title: "TKA", foto: "" },
 ];
 
-function emptyWeekSchedule() {
-  return { senin: [], selasa: [], rabu: [], kamis: [], jumat: [] };
-}
-
-function emptyClassSchedule() {
-  return { semester1: emptyWeekSchedule(), semester2: emptyWeekSchedule() };
-}
-
 function readClassGallery(grade) {
   try {
     const savedGallery = JSON.parse(localStorage.getItem(`axioo-class-${grade}-gallery`) || '[]');
@@ -185,22 +177,49 @@ function readClassGallery(grade) {
   }
 }
 
+const dataGuruKelas10 = [
+  { no: 1, nama: "Oky Setiawan, S.T.", mapel: "Keamanan Jaringan & ASJ & Kaprog TJKT", gender: "L", foto: "foto/Pa Okky.jpeg" },
+  { no: 2, nama: "Irvan Azizy, S.Kom.", mapel: "Teknologi Jaringan Komputer & Nirkabel", gender: "L", foto: "foto/Pa irvan.jpeg" },
+];
+const dataGuruKelas11 = [
+  { no: 1, nama: "Oky Setiawan, S.T.", mapel: "Keamanan Jaringan & ASJ & Kaprog TJKT", gender: "L", foto: "foto/Pa Okky.jpeg" },
+  { no: 2, nama: "Irvan Azizy, S.Kom.", mapel: "Teknologi Jaringan Komputer & Nirkabel", gender: "L", foto: "foto/Pa irvan.jpeg" },
+];
+const dataJadwalKelas10 = {
+  semester1: { senin: [], selasa: [], rabu: [], kamis: [], jumat: [] },
+  semester2: { senin: [], selasa: [], rabu: [], kamis: [], jumat: [] },
+};
+const dataJadwalKelas11 = {
+  semester1: { senin: [], selasa: [], rabu: [], kamis: [], jumat: [] },
+  semester2: { senin: [], selasa: [], rabu: [], kamis: [], jumat: [] },
+};
+const dataGaleriKelas10 = [];
+const dataGaleriKelas11 = [];
+const dataGaleriKelas = { 10: dataGaleriKelas10, 11: dataGaleriKelas11 };
+
+function combineClassGallery(grade, uploadedGallery = readClassGallery(grade)) {
+  return [
+    ...(dataGaleriKelas[grade] || []).map(item => ({ ...item, uploaded: false })),
+    ...uploadedGallery.map((item, storedIndex) => ({ ...item, uploaded: true, storedIndex }))
+  ];
+}
+
 const dataKelas = {
   10: {
     label: "X", tahunAjaran: "2026/2027", motto: "",
     kapasitas: "", wali: "", jurusan: "",
     kampus: "", visi: "", misi: [],
     organisasi: [],
-    siswa: dataSiswa.map(student => ({ ...student })), guru: [], jadwal: emptyClassSchedule(),
-    pengumuman: [], galeri: []
+    siswa: dataSiswa.map(student => ({ ...student })), guru: dataGuruKelas10, jadwal: dataJadwalKelas10,
+    pengumuman: [], galeri: dataGaleriKelas10
   },
   11: {
     label: "XI", tahunAjaran: "2026/2027", motto: "",
     kapasitas: "", wali: "", jurusan: "",
     kampus: "", visi: "", misi: [],
     organisasi: [],
-    siswa: dataSiswa.map(student => ({ ...student })), guru: [], jadwal: emptyClassSchedule(),
-    pengumuman: [], galeri: []
+    siswa: dataSiswa.map(student => ({ ...student })), guru: dataGuruKelas11, jadwal: dataJadwalKelas11,
+    pengumuman: [], galeri: dataGaleriKelas11
   }
 };
 // ─── STATE ───────────────────────────────────────────────────
@@ -312,7 +331,7 @@ function escapeHTML(value) {
 function renderEditableClass(grade) {
   const data = dataKelas[grade];
   const content = document.getElementById('editableClassContent');
-  data.galeri = readClassGallery(grade);
+  data.galeri = combineClassGallery(grade);
   activeSemester = 1;
   activeEditableDay = 'senin';
   const days = ['senin', 'selasa', 'rabu', 'kamis', 'jumat'];
@@ -490,7 +509,7 @@ function showEditableDay(day, button) {
   activeEditableDay = day;
   document.querySelectorAll('#editableClassContent .day-btn').forEach(item => item.classList.remove('active'));
   button.classList.add('active');
-  const emptyState = message => `<div class="class-empty-state"><i class="fa fa-calendar-days"></i><p>${message}</p><small>Lengkapi dataKelas.${activeGrade}.jadwal.semester${activeSemester}.${day} di app.js.</small></div>`;
+  const emptyState = message => `<div class="class-empty-state"><i class="fa fa-calendar-days"></i><p>${message}</p><small>Isi dataJadwalKelas${activeGrade}.semester${activeSemester}.${day} di app.js.</small></div>`;
   const semesterSchedule = data.jadwal[`semester${activeSemester}`];
   document.getElementById('editableSchedule').innerHTML = editableScheduleMarkup(semesterSchedule?.[day] || [], emptyState);
 }
@@ -510,7 +529,7 @@ function renderEditableGallery() {
   const gallery = dataKelas[activeGrade]?.galeri || [];
   grid.innerHTML = gallery.length ? gallery.map((item, index) => `
     <article class="galeri-item" onclick="openEditableLightbox(${index})">
-      <div class="galeri-thumb-wrap"><img src="${escapeHTML(item.foto)}" alt="${escapeHTML(item.judul)}" class="galeri-img" loading="lazy" /><div class="galeri-hover-info"><span class="galeri-view-pill"><i class="fa fa-expand"></i> Buka Foto</span></div><button class="class-photo-delete" type="button" aria-label="Hapus ${escapeHTML(item.judul)}" title="Hapus foto" onclick="event.stopPropagation(); deleteClassPhoto(${index})"><i class="fa fa-trash" aria-hidden="true"></i></button></div>
+      <div class="galeri-thumb-wrap"><img src="${escapeHTML(item.foto)}" alt="${escapeHTML(item.judul)}" class="galeri-img" loading="lazy" /><div class="galeri-hover-info"><span class="galeri-view-pill"><i class="fa fa-expand"></i> Buka Foto</span></div>${item.uploaded ? `<button class="class-photo-delete" type="button" aria-label="Hapus ${escapeHTML(item.judul)}" title="Hapus foto" onclick="event.stopPropagation(); deleteClassPhoto(${item.storedIndex})"><i class="fa fa-trash" aria-hidden="true"></i></button>` : ''}</div>
       <div class="galeri-info"><div class="galeri-title">${escapeHTML(item.judul)}</div></div>
     </article>`).join('') : '<div class="class-empty-state"><i class="fa fa-images"></i><p>Belum ada foto di galeri kelas ini.</p></div>';
 }
@@ -518,8 +537,8 @@ function renderEditableGallery() {
 async function handleClassPhotoUpload(event) {
   const input = event.currentTarget;
   const data = dataKelas[activeGrade];
-  const gallery = activeGrade === 12 ? readClassGallery(12) : data?.galeri;
-  if (!gallery || !input.files?.length) return;
+  const gallery = readClassGallery(activeGrade);
+  if ((activeGrade !== 12 && !data) || !input.files?.length) return;
 
   const originalGallery = [...gallery];
   try {
@@ -542,27 +561,35 @@ async function handleClassPhotoUpload(event) {
     }
     localStorage.setItem(`axioo-class-${activeGrade}-gallery`, JSON.stringify(gallery));
     if (activeGrade === 12) renderGaleri();
-    else renderEditableGallery();
+    else {
+      data.galeri = combineClassGallery(activeGrade, gallery);
+      renderEditableGallery();
+    }
   } catch {
     gallery.splice(0, gallery.length, ...originalGallery);
-    if (data) data.galeri = gallery;
     try { localStorage.setItem(`axioo-class-${activeGrade}-gallery`, JSON.stringify(originalGallery)); } catch {}
     alert('Foto belum bisa disimpan. Kurangi jumlah atau ukuran foto, lalu coba lagi.');
     if (activeGrade === 12) renderGaleri();
-    else renderEditableGallery();
+    else {
+      data.galeri = combineClassGallery(activeGrade, gallery);
+      renderEditableGallery();
+    }
   }
   input.value = '';
 }
 
 function deleteClassPhoto(index, grade = activeGrade) {
   const data = dataKelas[grade];
-  const gallery = grade === 12 ? readClassGallery(12) : data?.galeri;
+  const gallery = readClassGallery(grade);
   if (!gallery || !gallery[index]) return;
   const [removedPhoto] = gallery.splice(index, 1);
   try {
     localStorage.setItem(`axioo-class-${grade}-gallery`, JSON.stringify(gallery));
     if (grade === 12) renderGaleri();
-    else renderEditableGallery();
+    else {
+      data.galeri = combineClassGallery(grade, gallery);
+      renderEditableGallery();
+    }
   } catch {
     gallery.splice(index, 0, removedPhoto);
     alert('Foto belum bisa dihapus dari penyimpanan browser.');
