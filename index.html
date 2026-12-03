@@ -69,7 +69,7 @@
       <li><a href="#galeri" onclick="showSection('galeri')">Galeri</a></li>
     </ul>
     <div class="nav-actions">
-      <button class="class-nav-button" type="button" onclick="backToClassPicker()" aria-label="Kembali ke pilih kelas" title="Kembali ke pilih kelas"><i class="fa fa-arrow-left" aria-hidden="true"></i><span>Pilih kelas</span></button>
+      <button class="class-nav-button" type="button" onclick="backToClassPicker()" aria-label="Kembali ke pilih kelas" title="Kembali ke pilih kelas"><i class="fa fa-arrow-left" aria-hidden="true"></i><span>Kembali</span></button>
       <label class="class-switch-label" for="classSwitcher">Pindah</label>
       <select class="class-switcher" id="classSwitcher" aria-label="Pindah kelas">
         <option value="10">Kelas 10</option>
@@ -501,6 +501,7 @@
       <p>Momen seru, santai, dan kenangan kita di XII Axioo</p>
     </div>
     <div class="container">
+      <div class="photo-gallery-tools"><label class="photo-upload-button" for="classPhotoInput"><i class="fa fa-cloud-arrow-up" aria-hidden="true"></i> Tambah foto</label><input id="classPhotoInput" class="photo-upload-input" type="file" accept="image/*" multiple onchange="handleClassPhotoUpload(event)" /><span>Foto disimpan di browser ini untuk kelas XII.</span></div>
       <div class="galeri-grid" id="galeriGrid"></div>
     </div>
   </section>
