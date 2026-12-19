@@ -797,6 +797,12 @@ document.addEventListener('DOMContentLoaded', () => {
       [-7, 31, 25, 3], [6, 35, 25, 3], [19, 29, 25, 3], [32, 34, 25, 3], [45, 30, 25, 3], [58, 35, 25, 3], [71, 29, 25, 3], [84, 33, 25, 3],
       [-8, 0, 30, 4], [5, 4, 30, 4], [18, -1, 30, 4], [31, 3, 30, 4], [44, -2, 30, 4], [57, 4, 30, 4], [70, 0, 30, 4], [83, 3, 30, 4]
     ];
+    const mobilePhotoLayout = [
+      [12, 78, 25, 1], [30, 81, 25, 1], [48, 76, 25, 1], [66, 80, 25, 1], [84, 77, 25, 1],
+      [-2, 58, 24, 2], [13, 61, 24, 2], [28, 56, 24, 2], [43, 60, 24, 2], [58, 55, 24, 2], [73, 60, 24, 2], [88, 57, 24, 2],
+      [-7, 35, 25, 3], [6, 39, 25, 3], [19, 33, 25, 3], [32, 38, 25, 3], [45, 34, 25, 3], [58, 39, 25, 3], [71, 33, 25, 3], [84, 37, 25, 3],
+      [-8, 2, 30, 4], [5, 6, 30, 4], [18, 1, 30, 4], [31, 5, 30, 4], [44, 0, 30, 4], [57, 6, 30, 4], [70, 2, 30, 4], [83, 5, 30, 4]
+    ];
     const pageElements = Array.from(document.body.children).filter(element => element !== introScreen && element !== classPhotoScreen);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const photoStaggerMs = 180;
@@ -809,7 +815,8 @@ document.addEventListener('DOMContentLoaded', () => {
       classPhotoStage.innerHTML = photoFiles.map((file, index) => {
         const studentName = file.replace(/\.png$/i, '');
         const delay = index * photoStaggerMs;
-        const [left, bottom, width, depth] = photoLayout[index];
+        const layout = window.matchMedia('(max-width: 700px)').matches ? mobilePhotoLayout : photoLayout;
+        const [left, bottom, width, depth] = layout[index];
         return `<div class="class-photo-person" style="--photo-left:${left}%; --photo-bottom:${bottom}%; --photo-width:${width}%; --photo-depth:${depth}; --photo-delay:${delay}ms; --photo-duration:${photoFadeDurationMs}ms"><img src="foto2/${encodeURIComponent(file)}" alt="Siswa Axioo: ${studentName}" /></div>`;
       }).join('');
     }

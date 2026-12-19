@@ -226,7 +226,12 @@ body.intro-open { overflow: hidden; }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 @media (max-width: 700px) {
-  .class-photo-stage { width: min(100vw, 75vh); }
+  .class-photo-screen { background-size: auto 75vh; }
+  .class-photo-stage {
+    width: 100vw;
+    height: min(75vh, 160vw);
+    aspect-ratio: auto;
+  }
   .class-photo-skip { right: 12px; bottom: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
