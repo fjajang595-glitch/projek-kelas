@@ -160,6 +160,84 @@ body.intro-open { overflow: hidden; }
   to { transform: scaleX(1); }
 }
 
+.class-photo-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1999;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba(190, 18, 38, 0.82), rgba(92, 0, 14, 0.9)),
+    url("foto bareng bg merah.png") center 48% / cover no-repeat;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.75s ease, visibility 0.75s;
+}
+.class-photo-screen[hidden] { display: none; }
+.class-photo-screen.is-visible { opacity: 1; visibility: visible; }
+.class-photo-screen.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+.class-photo-stage {
+  position: absolute;
+  inset: 3vh 2vw 6vh;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  align-items: end;
+}
+.class-photo-person {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  align-items: end;
+  opacity: 0;
+  transform: translateY(24px) scale(0.96);
+  animation: classPhotoReveal var(--photo-duration, 1100ms) cubic-bezier(0.18, 0.75, 0.25, 1) forwards;
+  animation-delay: var(--photo-delay, 0ms);
+  animation-play-state: paused;
+}
+.class-photo-screen.is-visible.photos-ready .class-photo-person { animation-play-state: running; }
+.class-photo-person img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 5px 8px rgba(32, 0, 6, 0.28));
+}
+.class-photo-skip {
+  position: absolute;
+  right: 20px;
+  bottom: 16px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 6px;
+  background: rgba(68, 0, 10, 0.55);
+  color: #fff;
+  font-size: 0.8rem;
+}
+.class-photo-skip span { font-size: 1rem; }
+@keyframes classPhotoReveal {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 700px) {
+  .class-photo-stage {
+    inset: 2vh 2vw 8vh;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(7, minmax(0, 1fr));
+  }
+  .class-photo-skip { right: 12px; bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .class-photo-screen { transition-duration: 0.01ms; }
+  .class-photo-person { animation-duration: 0.01ms; animation-delay: 0ms; }
+}
+
 /* ===========================
    NAVBAR
 =========================== */

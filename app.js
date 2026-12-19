@@ -178,7 +178,7 @@ function readClassGallery(grade) {
 }
 
 const dataGuruKelas10 = [
-  { no: 1, nama: "Oky Setiawan, S.T.", mapel: "Keamanan Jaringan & ASJ & Kaprog TJKT", gender: "L", foto: "foto/Pa Okky.jpeg" },
+  { no: 1, nama: "Oky Setiawan, S.T.", mapel: "Dasar-dasar kejuruan", gender: "L", foto: "foto/Pa Okky.jpeg" },
   { no: 2, nama: "Irvan Azizy, S.Kom.", mapel: "Teknologi Jaringan Komputer & Nirkabel", gender: "L", foto: "foto/Pa irvan.jpeg" },
 ];
 const dataGuruKelas11 = [
@@ -206,7 +206,7 @@ function combineClassGallery(grade, uploadedGallery = readClassGallery(grade)) {
 
 const dataKelas = {
   10: {
-    label: "X", tahunAjaran: "2026/2027", motto: "",
+    label: "X", tahunAjaran: "2024/2025", motto: "",
     kapasitas: "", wali: "", jurusan: "",
     kampus: "", visi: "", misi: [],
     organisasi: [],
@@ -777,24 +777,100 @@ function animateCounter(id, start, end, duration) {
 document.addEventListener('DOMContentLoaded', () => {
   const introScreen = document.getElementById('introScreen');
   const introSkip = document.getElementById('introSkip');
+  const classPhotoScreen = document.getElementById('classPhotoScreen');
+  const classPhotoStage = document.getElementById('classPhotoStage');
+  const classPhotoSkip = document.getElementById('classPhotoSkip');
 
-  if (introScreen) {
-    const pageElements = Array.from(document.body.children).filter(element => element !== introScreen);
+  if (introScreen && classPhotoScreen) {
+    const photoFiles = [
+      'AHMAD ABIZAR.png', 'AHMAD FATHUL.png', 'AHMAD RAMDHANI.png', 'ALIF R.png', 'AZKAL.png',
+      'Destian Ezar Fahlevy.png', 'FAKEEH AZIELA.png', 'Fauzi Dwifajar.png', 'Fikrih Syahrully.png',
+      'Hanif Nektarnaza Adiva.png', 'IBNU SHIROZAN.png', 'IBNU SHOLEH.png', 'Ilmi.png', 'LUKMAN H.png',
+      'M. ARIA.png', 'M. CIPTA.png', 'M. IBRAHIM.png', 'M. PARHAN.png', 'M. REVY.png',
+      'Mohammad Nur Sulthon Putra Marzan.png', "Muhamad Sa'u Fahrizal.png", 'Rabbani Ubaid.png',
+      'SATRIA DWI PUTRA.png', 'SATRIA WIJAYA.png', 'SURYA S.png', 'WILDAN.png', 'YUSIF.png',
+      'yasir mauludin.png'
+    ];
+    const pageElements = Array.from(document.body.children).filter(element => element !== introScreen && element !== classPhotoScreen);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const photoStaggerMs = 180;
+    const photoFadeDurationMs = 1100;
+    const photoRevealDurationMs = reducedMotion ? 0 : (photoFiles.length - 1) * photoStaggerMs + photoFadeDurationMs;
+    const photoHoldDurationMs = reducedMotion ? 5000 : 3500;
+    let sequenceStarted = false;
+
+    if (classPhotoStage) {
+      classPhotoStage.innerHTML = photoFiles.map((file, index) => {
+        const studentName = file.replace(/\.png$/i, '');
+        const delay = index * photoStaggerMs;
+        return `<div class="class-photo-person" style="--photo-delay:${delay}ms; --photo-duration:${photoFadeDurationMs}ms"><img src="foto2/${encodeURIComponent(file)}" alt="Siswa Axioo: ${studentName}" /></div>`;
+      }).join('');
+    }
+    const photoImagesReady = Promise.all(
+      Array.from(classPhotoStage?.querySelectorAll('img') || []).map(image =>
+        typeof image.decode === 'function'
+          ? image.decode().catch(() => undefined)
+          : Promise.resolve()
+      )
+    );
+
     document.body.classList.add('intro-open');
-    pageElements.forEach(element => { element.inert = true; });
+    [...pageElements, classPhotoScreen].forEach(element => { element.inert = true; });
 
-    const finishIntro = () => {
-      if (introScreen.classList.contains('is-leaving')) return;
-      introScreen.classList.add('is-leaving');
-      introScreen.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('intro-open');
-      pageElements.forEach(element => { element.inert = false; });
+    const finishPhotoScene = () => {
+      if (classPhotoScreen.hidden || classPhotoScreen.classList.contains('is-leaving')) return;
+      classPhotoScreen.classList.add('is-leaving');
+      classPhotoScreen.setAttribute('aria-hidden', 'true');
+      window.setTimeout(() => {
+        classPhotoScreen.hidden = true;
+        document.body.classList.remove('intro-open');
+        pageElements.forEach(element => { element.inert = false; });
+      }, reducedMotion ? 0 : 750);
     };
 
-    introSkip?.addEventListener('click', finishIntro);
-    introSkip?.addEventListener('touchend', finishIntro, { passive: true });
-    document.addEventListener('keydown', event => { if (event.key === 'Escape') finishIntro(); });
-    window.setTimeout(finishIntro, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 550 : 4400);
+    const enterWebsiteNow = () => {
+      if (sequenceStarted) return;
+      sequenceStarted = true;
+      introScreen.classList.add('is-leaving');
+      introScreen.setAttribute('aria-hidden', 'true');
+      classPhotoScreen.hidden = true;
+      classPhotoScreen.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('intro-open');
+      pageElements.forEach(element => { element.inert = false; });
+      window.setTimeout(() => {
+        introScreen.hidden = true;
+        introScreen.classList.remove('is-leaving');
+      }, reducedMotion ? 0 : 800);
+    };
+
+    const startPhotoScene = () => {
+      if (sequenceStarted) return;
+      sequenceStarted = true;
+      introScreen.classList.add('is-leaving');
+      introScreen.setAttribute('aria-hidden', 'true');
+      classPhotoScreen.hidden = false;
+      classPhotoScreen.inert = false;
+      classPhotoScreen.setAttribute('aria-hidden', 'false');
+      window.requestAnimationFrame(() => classPhotoScreen.classList.add('is-visible'));
+      photoImagesReady.then(() => {
+        classPhotoScreen.classList.add('photos-ready');
+        window.setTimeout(finishPhotoScene, photoRevealDurationMs + photoHoldDurationMs);
+      });
+      window.setTimeout(() => {
+        introScreen.hidden = true;
+        introScreen.classList.remove('is-leaving');
+      }, reducedMotion ? 0 : 800);
+    };
+
+    introSkip?.addEventListener('click', enterWebsiteNow);
+    introSkip?.addEventListener('touchend', enterWebsiteNow, { passive: true });
+    classPhotoSkip?.addEventListener('click', finishPhotoScene);
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      if (sequenceStarted) finishPhotoScene();
+      else startPhotoScene();
+    });
+    window.setTimeout(startPhotoScene, reducedMotion ? 550 : 4400);
   }
 
   document.getElementById('classSwitcher')?.addEventListener('change', event => selectClass(event.target.value));
