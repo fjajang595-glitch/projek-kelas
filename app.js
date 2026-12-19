@@ -791,6 +791,12 @@ document.addEventListener('DOMContentLoaded', () => {
       'SATRIA DWI PUTRA.png', 'SATRIA WIJAYA.png', 'SURYA S.png', 'WILDAN.png', 'YUSIF.png',
       'yasir mauludin.png'
     ];
+    const photoLayout = [
+      [12, 74, 23, 1], [30, 77, 23, 1], [48, 72, 23, 1], [66, 76, 23, 1], [84, 73, 23, 1],
+      [-2, 53, 21, 2], [13, 56, 21, 2], [28, 51, 21, 2], [43, 55, 21, 2], [58, 50, 21, 2], [73, 55, 21, 2], [88, 52, 21, 2],
+      [-7, 31, 22, 3], [6, 35, 22, 3], [19, 29, 22, 3], [32, 34, 22, 3], [45, 30, 22, 3], [58, 35, 22, 3], [71, 29, 22, 3], [84, 33, 22, 3],
+      [-8, 0, 28, 4], [5, 4, 28, 4], [18, -1, 28, 4], [31, 3, 28, 4], [44, -2, 28, 4], [57, 4, 28, 4], [70, 0, 28, 4], [83, 3, 28, 4]
+    ];
     const pageElements = Array.from(document.body.children).filter(element => element !== introScreen && element !== classPhotoScreen);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const photoStaggerMs = 180;
@@ -803,7 +809,8 @@ document.addEventListener('DOMContentLoaded', () => {
       classPhotoStage.innerHTML = photoFiles.map((file, index) => {
         const studentName = file.replace(/\.png$/i, '');
         const delay = index * photoStaggerMs;
-        return `<div class="class-photo-person" style="--photo-delay:${delay}ms; --photo-duration:${photoFadeDurationMs}ms"><img src="foto2/${encodeURIComponent(file)}" alt="Siswa Axioo: ${studentName}" /></div>`;
+        const [left, bottom, width, depth] = photoLayout[index];
+        return `<div class="class-photo-person" style="--photo-left:${left}%; --photo-bottom:${bottom}%; --photo-width:${width}%; --photo-depth:${depth}; --photo-delay:${delay}ms; --photo-duration:${photoFadeDurationMs}ms"><img src="foto2/${encodeURIComponent(file)}" alt="Siswa Axioo: ${studentName}" /></div>`;
       }).join('');
     }
     const photoImagesReady = Promise.all(
@@ -828,21 +835,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }, reducedMotion ? 0 : 750);
     };
 
-    const enterWebsiteNow = () => {
-      if (sequenceStarted) return;
-      sequenceStarted = true;
-      introScreen.classList.add('is-leaving');
-      introScreen.setAttribute('aria-hidden', 'true');
-      classPhotoScreen.hidden = true;
-      classPhotoScreen.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('intro-open');
-      pageElements.forEach(element => { element.inert = false; });
-      window.setTimeout(() => {
-        introScreen.hidden = true;
-        introScreen.classList.remove('is-leaving');
-      }, reducedMotion ? 0 : 800);
-    };
-
     const startPhotoScene = () => {
       if (sequenceStarted) return;
       sequenceStarted = true;
@@ -862,15 +854,15 @@ document.addEventListener('DOMContentLoaded', () => {
       }, reducedMotion ? 0 : 800);
     };
 
-    introSkip?.addEventListener('click', enterWebsiteNow);
-    introSkip?.addEventListener('touchend', enterWebsiteNow, { passive: true });
+    introSkip?.addEventListener('click', startPhotoScene);
+    introSkip?.addEventListener('touchend', startPhotoScene, { passive: true });
     classPhotoSkip?.addEventListener('click', finishPhotoScene);
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape') return;
       if (sequenceStarted) finishPhotoScene();
       else startPhotoScene();
     });
-    window.setTimeout(startPhotoScene, reducedMotion ? 550 : 4400);
+    window.setTimeout(startPhotoScene, 7000);
   }
 
   document.getElementById('classSwitcher')?.addEventListener('change', event => selectClass(event.target.value));

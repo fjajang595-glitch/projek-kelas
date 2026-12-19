@@ -51,6 +51,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
     radial-gradient(ellipse 30rem 25rem at 100% 100%, rgba(8, 120, 188, 0.82), transparent 72%);
   transition: opacity 0.8s cubic-bezier(0.7, 0, 0.2, 1), visibility 0.8s;
 }
+.intro-screen[hidden] { display: none; }
 .intro-screen.is-leaving {
   opacity: 0;
   visibility: hidden;
@@ -177,19 +178,18 @@ body.intro-open { overflow: hidden; }
 .class-photo-screen.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
 .class-photo-stage {
   position: absolute;
-  inset: 3vh 2vw 6vh;
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  grid-template-rows: repeat(4, minmax(0, 1fr));
-  align-items: end;
+  top: 50%;
+  left: 50%;
+  width: min(100vw, 75vh);
+  aspect-ratio: 3 / 4;
+  transform: translate(-50%, -50%);
 }
 .class-photo-person {
-  display: grid;
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-  align-items: end;
+  position: absolute;
+  left: var(--photo-left);
+  bottom: var(--photo-bottom);
+  z-index: var(--photo-depth);
+  width: var(--photo-width);
   opacity: 0;
   transform: translateY(24px) scale(0.96);
   animation: classPhotoReveal var(--photo-duration, 1100ms) cubic-bezier(0.18, 0.75, 0.25, 1) forwards;
@@ -200,16 +200,14 @@ body.intro-open { overflow: hidden; }
 .class-photo-person img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center bottom;
-  filter: drop-shadow(0 5px 8px rgba(32, 0, 6, 0.28));
+  height: auto;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.95)) drop-shadow(0 5px 8px rgba(32, 0, 6, 0.28));
 }
 .class-photo-skip {
   position: absolute;
   right: 20px;
   bottom: 16px;
-  z-index: 1;
+  z-index: 10;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -226,11 +224,7 @@ body.intro-open { overflow: hidden; }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 @media (max-width: 700px) {
-  .class-photo-stage {
-    inset: 2vh 2vw 8vh;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-template-rows: repeat(7, minmax(0, 1fr));
-  }
+  .class-photo-stage { width: min(100vw, 75vh); }
   .class-photo-skip { right: 12px; bottom: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
