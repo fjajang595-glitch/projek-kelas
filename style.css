@@ -166,9 +166,11 @@ body.intro-open { overflow: hidden; }
   inset: 0;
   z-index: 1999;
   overflow: hidden;
-  background:
-    linear-gradient(145deg, rgba(190, 18, 38, 0.82), rgba(92, 0, 14, 0.9)),
-    url("foto bareng bg merah.png") center 48% / cover no-repeat;
+  background-color: #fff;
+  background-image: url("foto bareng bg merah.png");
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.75s ease, visibility 0.75s;
