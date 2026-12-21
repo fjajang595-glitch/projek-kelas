@@ -226,11 +226,14 @@ body.intro-open { overflow: hidden; }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 @media (max-width: 700px) {
-  .class-photo-screen { background-size: auto 75vh; }
+  .class-photo-screen { background-size: auto 82svh; }
   .class-photo-stage {
     width: 100vw;
-    height: min(75vh, 160vw);
+    height: min(82svh, 160vw);
     aspect-ratio: auto;
+  }
+  .class-photo-person {
+    max-width: none;
   }
   .class-photo-skip { right: 12px; bottom: 10px; }
 }
@@ -1629,115 +1632,6 @@ body.intro-open { overflow: hidden; }
 
 @media (max-width: 600px) {
   .nav-actions { gap: 0.25rem; }
-  .class-nav-button { width: 38px; padding: 0; }
-  .class-nav-button span, .class-switch-label { display: none; }
-  .class-switcher { width: 78px; }
-
-  .hero-badge { font-size: 0.78rem; }
-  .hero-title { line-height: 1.12; }
-  .hero-school, .hero-motto { padding-inline: 0.25rem; }
-  .hero-stats { margin-block: 1.25rem; }
-
-  .gender-filter { flex-wrap: wrap; }
-  .search-bar { width: 100%; }
-
-  .org-level.three-col { grid-template-columns: minmax(0, 1fr); }
-  .seksi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .seksi-card { min-width: 0; padding-inline: 0.65rem; }
-
-  .wali-card { width: 100%; }
-  .wali-info { width: 100%; overflow-wrap: anywhere; }
-
-  .galeri-item, .galeri-card { min-width: 0; }
-  .peng-header, .peng-footer { flex-wrap: wrap; }
-}
-
-@media (max-width: 380px) {
-  .nav-title { max-width: 88px; font-size: 0.92rem; }
-  .nav-subtitle { max-width: 88px; }
-  .nav-actions { gap: 0.15rem; }
-  .class-switcher { width: 70px; }
-
-  .hero-content { padding-inline: 0.75rem; }
-  .hero-title { font-size: 2rem; }
-  .hero-stats { gap: 0.35rem; }
-  .stat-card { flex-basis: 31%; }
-
-  .siswa-grid, .guru-grid, .Guru-grid { grid-template-columns: minmax(0, 1fr); }
-  .seksi-grid { grid-template-columns: minmax(0, 1fr); }
-  .day-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-  .picker-heading h1 { font-size: 1.85rem; }
-  .class-card { min-height: 132px; }
-}
-
-/* Mobile viewport safety — keeps every page usable on narrow phones */
-html, body, #classPortal, #xiiContent, #editableClassContent {
-  width: 100%;
-  max-width: 100%;
-}
-html { overflow-x: hidden; }
-body { overflow-x: hidden; }
-img, video, table, pre { max-width: 100%; }
-
-@media (max-width: 768px) {
-  :root { --nav-height: 62px; }
-
-  .navbar {
-    min-width: 0;
-    padding-inline: 0.75rem;
-  }
-  .nav-brand { min-width: 0; }
-  .nav-logo { display: none; }
-  .nav-title {
-    max-width: 105px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .nav-subtitle { max-width: 105px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .hamburger { flex: 0 0 38px; width: 38px; height: 38px; display: grid; place-items: center; }
-  .nav-links.open {
-    max-height: calc(100svh - var(--nav-height));
-    overflow-y: auto;
-  }
-  .nav-links.open a { display: block; }
-
-  .section { min-height: 100svh; }
-  .hero { min-height: calc(100svh - var(--nav-height)); }
-  .hero-content { margin: 0 auto; }
-  .hero-stats { width: 100%; }
-  .stat-card { flex: 1 1 28%; }
-
-  .class-picker {
-    height: auto;
-    min-height: 100svh;
-    overflow-x: hidden;
-    overflow-y: auto;
-    justify-content: flex-start;
-  }
-  .class-cards { width: 100%; }
-  .picker-footer { width: 100%; }
-
-  .org-level.three-col,
-  .org-level { width: 100%; }
-  .org-level.three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .org-card { width: 100%; min-width: 0; max-width: none; }
-  .seksi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-  .day-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .day-btn { width: 100%; padding-inline: 0.35rem; }
-  .jadwal-item { width: 100%; }
-
-  .pengumuman-card, .info-box, .wali-card, .footer-content {
-    min-width: 0;
-  }
-  .footer-content { align-items: flex-start; flex-direction: column; }
-  .footer-links { width: 100%; }
-}
-
-@media (max-width: 600px) {
-  .nav-actions { gap: 0.25rem; }
   .class-nav-button { width: 38px; }
   .class-switcher { width: 78px; }
 
@@ -1788,211 +1682,391 @@ html { overflow-x: hidden; }
 body { overflow-x: hidden; }
 img, video, table, pre { max-width: 100%; }
 
-@media (max-width: 768px) {
-  :root { --nav-height: 62px; }
-
+@media (max-width: 1100px) {
   .navbar {
-    min-width: 0;
-    padding-inline: 0.75rem;
+    height: var(--nav-height);
   }
-  .nav-brand { min-width: 0; }
-  .nav-logo { display: none; }
-  .nav-title {
-    max-width: 105px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+
+  .nav-links {
+    max-height: calc(100dvh - var(--nav-height));
   }
-  .nav-subtitle { max-width: 105px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .hamburger { flex: 0 0 38px; width: 38px; height: 38px; display: grid; place-items: center; }
-  .nav-links.open {
-    max-height: calc(100svh - var(--nav-height));
-    overflow-y: auto;
+
+  .section {
+    min-height: 100dvh;
   }
-  .nav-links.open a { display: block; }
 
-  .section { min-height: 100svh; }
-  .hero { min-height: calc(100svh - var(--nav-height)); }
-  .hero-content { margin: 0 auto; }
-  .hero-stats { width: 100%; }
-  .stat-card { flex: 1 1 28%; }
-
-  .class-picker {
-    height: auto;
-    min-height: 100svh;
-    overflow-x: hidden;
-    overflow-y: auto;
-    justify-content: flex-start;
+  .hero {
+    min-height: calc(100dvh - var(--nav-height));
   }
-  .class-cards { width: 100%; }
-  .picker-footer { width: 100%; }
 
-  .org-level.three-col,
-  .org-level { width: 100%; }
-  .org-level.three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .org-card { width: 100%; min-width: 0; max-width: none; }
-  .seksi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-  .day-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .day-btn { width: 100%; padding-inline: 0.35rem; }
-  .jadwal-item { width: 100%; }
-
-  .pengumuman-card, .info-box, .wali-card, .footer-content {
+  .container,
+  .jadwal-container,
+  .pengumuman-list,
+  .galeri-grid,
+  .photo-gallery-tools,
+  .photo-gallery-grid {
     min-width: 0;
   }
-  .footer-content { align-items: flex-start; flex-direction: column; }
-  .footer-links { width: 100%; }
+
+  .jadwal-item {
+    min-width: 0;
+  }
+
+  .quick-cards {
+    width: 100%;
+  }
 }
-
-@media (max-width: 600px) {
-  .nav-actions { gap: 0.25rem; }
-  .class-nav-button { width: 38px; }
-  .class-switcher { width: 78px; }
-
-  .hero-badge { font-size: 0.78rem; }
-  .hero-title { line-height: 1.12; }
-  .hero-school, .hero-motto { padding-inline: 0.25rem; }
-  .hero-stats { margin-block: 1.25rem; }
-
-  .gender-filter { flex-wrap: wrap; }
-  .search-bar { width: 100%; }
-
-  .org-level.three-col { grid-template-columns: minmax(0, 1fr); }
-  .seksi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .seksi-card { min-width: 0; padding-inline: 0.65rem; }
-
-  .wali-card { width: 100%; }
-  .wali-info { width: 100%; overflow-wrap: anywhere; }
-
-  .galeri-item, .galeri-card { min-width: 0; }
-  .peng-header, .peng-footer { flex-wrap: wrap; }
-}
-
-@media (max-width: 380px) {
-  .nav-title { max-width: 88px; font-size: 0.92rem; }
-  .nav-subtitle { max-width: 88px; }
-  .nav-actions { gap: 0.15rem; }
-  .class-switcher { width: 70px; }
-
-  .hero-content { padding-inline: 0.75rem; }
-  .hero-title { font-size: 2rem; }
-  .hero-stats { gap: 0.35rem; }
-  .stat-card { flex-basis: 31%; }
-
-  .siswa-grid, .guru-grid, .Guru-grid { grid-template-columns: minmax(0, 1fr); }
-  .seksi-grid { grid-template-columns: minmax(0, 1fr); }
-  .day-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-  .picker-heading h1 { font-size: 1.85rem; }
-  .class-card { min-height: 132px; }
-}
-
-/* Mobile viewport safety — keeps every page usable on narrow phones */
-html, body, #classPortal, #xiiContent, #editableClassContent {
-  width: 100%;
-  max-width: 100%;
-}
-html { overflow-x: hidden; }
-body { overflow-x: hidden; }
-img, video, table, pre { max-width: 100%; }
 
 @media (max-width: 768px) {
   :root { --nav-height: 62px; }
 
   .navbar {
-    min-width: 0;
-    padding-inline: 0.75rem;
+    width: 100%;
+    max-width: 100vw;
+    padding-inline: max(0.65rem, env(safe-area-inset-left)) max(0.65rem, env(safe-area-inset-right));
   }
-  .nav-brand { min-width: 0; }
-  .nav-logo { display: none; }
-  .nav-title {
-    max-width: 105px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+
+  .nav-brand {
+    flex: 1 1 auto;
   }
-  .nav-subtitle { max-width: 105px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .hamburger { flex: 0 0 38px; width: 38px; height: 38px; display: grid; place-items: center; }
+
+  .nav-actions {
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+  }
+
   .nav-links.open {
-    max-height: calc(100svh - var(--nav-height));
-    overflow-y: auto;
+    display: flex;
   }
-  .nav-links.open a { display: block; }
 
-  .section { min-height: 100svh; }
-  .hero { min-height: calc(100svh - var(--nav-height)); }
-  .hero-content { margin: 0 auto; }
-  .hero-stats { width: 100%; }
-  .stat-card { flex: 1 1 28%; }
-
-  .class-picker {
-    height: auto;
-    min-height: 100svh;
-    overflow-x: hidden;
-    overflow-y: auto;
-    justify-content: flex-start;
+  .hero-content {
+    width: 100%;
   }
-  .class-cards { width: 100%; }
-  .picker-footer { width: 100%; }
+
+  .hero-title {
+    overflow-wrap: anywhere;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .hero-stats .stat-card {
+    grid-column: span 2;
+    min-width: 0;
+  }
+
+  .hero-stats .stat-card:nth-child(4),
+  .hero-stats .stat-card:nth-child(5) {
+    grid-column: span 3;
+  }
+
+  .stat-card {
+    width: 100%;
+  }
+
+  .hero-buttons {
+    width: 100%;
+  }
+
+  .hero-buttons button {
+    max-width: 100%;
+  }
+
+  .quick-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 0;
+    padding-inline: 1rem;
+  }
+
+  .container {
+    width: 100%;
+    padding-inline: 1rem;
+  }
+
+  .info-grid,
+  .wali-card,
+  .footer-content {
+    min-width: 0;
+  }
+
+  .info-table {
+    table-layout: fixed;
+  }
+
+  .info-table td {
+    overflow-wrap: anywhere;
+  }
 
   .org-level.three-col,
-  .org-level { width: 100%; }
-  .org-level.three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .org-card { width: 100%; min-width: 0; max-width: none; }
-  .seksi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-  .day-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .day-btn { width: 100%; padding-inline: 0.35rem; }
-  .jadwal-item { width: 100%; }
-
-  .pengumuman-card, .info-box, .wali-card, .footer-content {
+  .seksi-grid,
+  .siswa-grid,
+  .guru-grid,
+  .Guru-grid,
+  .galeri-grid {
     min-width: 0;
   }
-  .footer-content { align-items: flex-start; flex-direction: column; }
-  .footer-links { width: 100%; }
+
+  .siswa-grid,
+  .guru-grid,
+  .Guru-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .galeri-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .jadwal-item {
+    align-items: flex-start;
+  }
+
+  .pengumuman-card {
+    overflow-wrap: anywhere;
+  }
 }
 
 @media (max-width: 600px) {
-  .nav-actions { gap: 0.25rem; }
-  .class-nav-button { width: 38px; }
-  .class-switcher { width: 78px; }
+  .navbar {
+    gap: 0.3rem;
+  }
+  .nav-title {
+    max-width: 92px;
+  }
 
-  .hero-badge { font-size: 0.78rem; }
-  .hero-title { line-height: 1.12; }
-  .hero-school, .hero-motto { padding-inline: 0.25rem; }
-  .hero-stats { margin-block: 1.25rem; }
+  .nav-subtitle {
+    max-width: 92px;
+  }
 
-  .gender-filter { flex-wrap: wrap; }
-  .search-bar { width: 100%; }
+  .playlist-nav-link,
+  .class-nav-button,
+  .hamburger {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+  }
 
-  .org-level.three-col { grid-template-columns: minmax(0, 1fr); }
-  .seksi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .seksi-card { min-width: 0; padding-inline: 0.65rem; }
+  .class-switcher {
+    width: 72px;
+  }
 
-  .wali-card { width: 100%; }
-  .wali-info { width: 100%; overflow-wrap: anywhere; }
+  .nav-links a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
 
-  .galeri-item, .galeri-card { min-width: 0; }
-  .peng-header, .peng-footer { flex-wrap: wrap; }
+  .hero-content {
+    padding: 1.5rem 0.75rem;
+  }
+
+  .hero-badge {
+    max-width: 100%;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 11vw, 3.2rem);
+  }
+
+  .hero-school,
+  .hero-motto {
+    font-size: 0.95rem;
+  }
+
+  .hero-stats {
+    gap: 0.5rem;
+  }
+
+  .stat-card {
+    padding: 0.65rem 0.35rem;
+  }
+
+  .stat-num {
+    font-size: 1.55rem;
+  }
+
+  .stat-label {
+    font-size: 0.68rem;
+  }
+
+  .hero-buttons {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-buttons button {
+    width: 100%;
+  }
+
+  .quick-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-header {
+    padding-inline: 0.75rem;
+  }
+
+  .page-header h2 {
+    font-size: clamp(1.55rem, 8vw, 2rem);
+  }
+
+  .siswa-grid,
+  .guru-grid,
+  .Guru-grid,
+  .galeri-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gender-filter,
+  .guru-filter,
+  .search-bar,
+  .day-tabs {
+    width: 100%;
+  }
+
+  .gender-filter,
+  .guru-filter {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filter-btn,
+  .guru-filter-btn {
+    width: 100%;
+  }
+
+  .day-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .jadwal-item {
+    display: grid;
+    grid-template-columns: 78px 12px minmax(0, 1fr);
+    gap: 0.65rem;
+    padding: 0.85rem;
+  }
+
+  .jadwal-time {
+    min-width: 0;
+  }
+
+  .jadwal-color {
+    width: 8px;
+  }
+
+  .jadwal-mapel,
+  .jadwal-guru {
+    overflow-wrap: anywhere;
+  }
+
+  .wali-card {
+    align-items: flex-start;
+  }
+
+  .wali-avatar {
+    flex-shrink: 0;
+  }
+
+  .peng-header,
+  .peng-footer {
+    align-items: flex-start;
+  }
+
+  .galeri-item,
+  .galeri-card,
+  .photo-gallery-card {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .lightbox-content {
+    width: calc(100vw - 1.5rem);
+  }
 }
 
 @media (max-width: 380px) {
-  .nav-title { max-width: 88px; font-size: 0.92rem; }
-  .nav-subtitle { max-width: 88px; }
-  .nav-actions { gap: 0.15rem; }
-  .class-switcher { width: 70px; }
+  .navbar {
+    padding-inline: 0.4rem;
+  }
 
-  .hero-content { padding-inline: 0.75rem; }
-  .hero-title { font-size: 2rem; }
-  .hero-stats { gap: 0.35rem; }
-  .stat-card { flex-basis: 31%; }
+  .nav-title,
+  .nav-subtitle {
+    max-width: 72px;
+  }
 
-  .siswa-grid, .guru-grid, .Guru-grid { grid-template-columns: minmax(0, 1fr); }
-  .seksi-grid { grid-template-columns: minmax(0, 1fr); }
-  .day-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav-actions {
+    gap: 0.1rem;
+  }
 
-  .picker-heading h1 { font-size: 1.85rem; }
-  .class-card { min-height: 132px; }
+  .playlist-nav-link {
+    display: none;
+  }
+
+  .class-switcher {
+    width: 68px;
+  }
+
+  .hero-content {
+    padding-inline: 0.6rem;
+  }
+
+  .hero-stats {
+    gap: 0.35rem;
+  }
+
+  .container {
+    padding-inline: 0.75rem;
+  }
+
+  .seksi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .org-level.three-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .day-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .picker-heading h1 {
+    font-size: 1.65rem;
+  }
+
+  .class-card {
+    min-height: 118px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  :root { --nav-height: 56px; }
+
+  .navbar {
+    height: var(--nav-height);
+  }
+
+  .hero,
+  .section {
+    min-height: calc(100dvh - var(--nav-height));
+  }
+
+  .class-picker {
+    justify-content: flex-start;
+    min-height: 100dvh;
+  }
+
+  .nav-links.open {
+    max-height: calc(100dvh - var(--nav-height));
+  }
 }
 
 /* === FINAL CLASS PICKER FIX === */
