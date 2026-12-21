@@ -798,10 +798,10 @@ document.addEventListener('DOMContentLoaded', () => {
       [-8, 0, 30, 4], [5, 4, 30, 4], [18, -1, 30, 4], [31, 3, 30, 4], [44, -2, 30, 4], [57, 4, 30, 4], [70, 0, 30, 4], [83, 3, 30, 4]
     ];
     const mobilePhotoLayout = [
-      [0, 20, 40, 60, 80].map(left => [left, 76, 20, 1]),
-      [0, 14.285, 28.57, 42.855, 57.14, 71.425, 85.71].map(left => [left, 55, 14.285, 2]),
-      [0, 12.5, 25, 37.5, 50, 62.5, 75, 87.5].map(left => [left, 33, 12.5, 3]),
-      [0, 12.5, 25, 37.5, 50, 62.5, 75, 87.5].map(left => [left, 6, 12.5, 4])
+      [0, 19.5, 39, 58.5, 78].map(left => [left, 70, 21.5, 1]),
+      [0, 14.285, 28.57, 42.855, 57.14, 71.425, 85.71].map(left => [left, 49, 14.285, 2]),
+      [0, 12.5, 25, 37.5, 50, 62.5, 75, 87.5].map(left => [left, 26, 12.5, 3]),
+      [0, 12.5, 25, 37.5, 50, 62.5, 75, 87.5].map(left => [left, 2, 12.5, 4])
     ].flat();
     const pageElements = Array.from(document.body.children).filter(element => element !== introScreen && element !== classPhotoScreen);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
