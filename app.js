@@ -797,12 +797,6 @@ document.addEventListener('DOMContentLoaded', () => {
       [-7, 31, 25, 3], [6, 35, 25, 3], [19, 29, 25, 3], [32, 34, 25, 3], [45, 30, 25, 3], [58, 35, 25, 3], [71, 29, 25, 3], [84, 33, 25, 3],
       [-8, 0, 30, 4], [5, 4, 30, 4], [18, -1, 30, 4], [31, 3, 30, 4], [44, -2, 30, 4], [57, 4, 30, 4], [70, 0, 30, 4], [83, 3, 30, 4]
     ];
-    const mobilePhotoLayout = [
-      [0, 19.5, 39, 58.5, 78].map(left => [left, 70, 21.5, 1]),
-      [0, 14.285, 28.57, 42.855, 57.14, 71.425, 85.71].map(left => [left, 49, 14.285, 2]),
-      [0, 12.5, 25, 37.5, 50, 62.5, 75, 87.5].map(left => [left, 26, 12.5, 3]),
-      [0, 12.5, 25, 37.5, 50, 62.5, 75, 87.5].map(left => [left, 2, 12.5, 4])
-    ].flat();
     const pageElements = Array.from(document.body.children).filter(element => element !== introScreen && element !== classPhotoScreen);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const photoStaggerMs = 180;
@@ -815,7 +809,7 @@ document.addEventListener('DOMContentLoaded', () => {
       classPhotoStage.innerHTML = photoFiles.map((file, index) => {
         const studentName = file.replace(/\.png$/i, '');
         const delay = index * photoStaggerMs;
-        const layout = window.matchMedia('(max-width: 700px)').matches ? mobilePhotoLayout : photoLayout;
+        const layout = photoLayout;
         const [left, bottom, width, depth] = layout[index];
         return `<div class="class-photo-person" style="--photo-left:${left}%; --photo-bottom:${bottom}%; --photo-width:${width}%; --photo-depth:${depth}; --photo-delay:${delay}ms; --photo-duration:${photoFadeDurationMs}ms"><img src="foto2/${encodeURIComponent(file)}" alt="Siswa Axioo: ${studentName}" /></div>`;
       }).join('');
@@ -888,6 +882,9 @@ document.addEventListener('DOMContentLoaded', () => {
 window.addEventListener('scroll', () => {
   const navbar = document.getElementById('navbar');
   if (!navbar) return;
+
+
+
   navbar.style.boxShadow = window.scrollY > 20 ? '0 4px 30px rgba(0,0,0,0.15)' : '';
 });
 
