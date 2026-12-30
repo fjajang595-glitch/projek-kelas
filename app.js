@@ -146,12 +146,6 @@ const dataJadwal = {
 
 // ─── DATA GALERI ─────────────────────────────────────────────
 const dataGaleri = [
-  { id: 1,  title: "After 17 Agustus 🇮", foto: "foto/foto kelas 1.jpeg" },
-  { id: 2,  title: "After Petugas Upacara ", foto: "foto/foto kelas 2.jpeg" },
-  { id: 3,  title: "Skuad Petugas Upacara ", foto: "foto/foto kelas 3.jpeg" },
-  { id: 4,  title: "Santai di Villa ", foto: "foto/foto kelas 4.jpeg" },
-  { id: 5,  title: "Makrab Villa Bareng ", foto: "foto/foto kelas 5.jpeg" },
-  { id: 6,  title: "KAI or Axioo ", foto: "foto/foto kelas 6.jpeg" },
   { id: 7,  title: "Bareng Ibu Sri ", foto: "foto/foto kelas 7.jpeg" },
   { id: 8,  title: "XII Axioo & Ibu Sri ", foto: "foto/foto kelas 8.jpeg" },
   { id: 9,  title: "After Sidang PKL ", foto: "foto/foto kelas 9.jpeg" },
@@ -194,7 +188,14 @@ const dataJadwalKelas11 = {
   semester2: { senin: [], selasa: [], rabu: [], kamis: [], jumat: [] },
 };
 const dataGaleriKelas10 = [];
-const dataGaleriKelas11 = [];
+const dataGaleriKelas11 = [
+  { id: 1, title: "After 17 Agustus 🇮", foto: "foto/foto kelas 1.jpeg" },
+  { id: 2, title: "After Petugas Upacara", foto: "foto/foto kelas 2.jpeg" },
+  { id: 3, title: "Skuad Petugas Upacara", foto: "foto/foto kelas 3.jpeg" },
+  { id: 4, title: "Santai di Villa", foto: "foto/foto kelas 4.jpeg" },
+  { id: 5, title: "Makrab Villa Bareng", foto: "foto/foto kelas 5.jpeg" },
+  { id: 6, title: "KAI or Axioo", foto: "foto/foto kelas 6.jpeg" },
+];
 const dataGaleriKelas = { 10: dataGaleriKelas10, 11: dataGaleriKelas11 };
 
 function combineClassGallery(grade, uploadedGallery = readClassGallery(grade)) {
