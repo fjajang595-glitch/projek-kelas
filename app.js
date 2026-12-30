@@ -152,12 +152,10 @@ const dataGaleri = [
   { id: 10, title: "Lulus Sidang PKL! ", foto: "foto/foto kelas 10.jpeg" },
   { id: 11, title: "After bantai-bantai kelas lain ", foto: "foto/foto kelas 11.jpeg" },
   { id: 12, title: "Ganteng-ganteng serigala ", foto: "foto/foto kelas 12.jpeg" },
-  { id: 13, title: "Pak Oky & Pak Izat ", foto: "foto/foto kelas 13.jpeg" },
-  { id: 14, title: "Berenang & Refreshing ", foto: "foto/foto kelas 14.jpeg" },
   { id: 15, title: "Sidang PKL ", foto: "foto/sidang pkl.jpeg" },
   { id: 16, title: "Sidang PKL 2 ", foto: "foto/sidang pkl 2.jpeg" },
   { id: 17, title: "Sidang PKL 3 ", foto: "foto/sidang pkl 3.jpeg" },
-  { id: 17, title: "TKA", foto: "" },
+  { id: 18, title: "TKA", foto: "" },
 ];
 
 function readClassGallery(grade) {
@@ -195,6 +193,8 @@ const dataGaleriKelas11 = [
   { id: 4, title: "Santai di Villa", foto: "foto/foto kelas 4.jpeg" },
   { id: 5, title: "Makrab Villa Bareng", foto: "foto/foto kelas 5.jpeg" },
   { id: 6, title: "KAI or Axioo", foto: "foto/foto kelas 6.jpeg" },
+  { id: 7, title: "Pak Oky & Pak Izat", foto: "foto/foto kelas 13.jpeg" },
+  { id: 8, title: "Berenang & Refreshing", foto: "foto/foto kelas 14.jpeg" },
 ];
 const dataGaleriKelas = { 10: dataGaleriKelas10, 11: dataGaleriKelas11 };
 
